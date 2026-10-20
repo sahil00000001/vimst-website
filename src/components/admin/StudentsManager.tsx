@@ -10,6 +10,7 @@ import {
   Field,
   Modal,
   PageHeading,
+  Pill,
   Spinner,
   inputClass,
 } from './ui';
@@ -88,6 +89,12 @@ export function StudentsManager() {
   }, [load, query]);
 
   useEffect(() => setPage(1), [query, batch]);
+
+  /* Next and Previous sit at the foot of the list, so a new page opens at its
+     top rather than leaving the reader at the bottom of it. */
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [page]);
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -190,7 +197,7 @@ export function StudentsManager() {
 
       {/* Filters */}
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="relative min-w-0 flex-1 sm:max-w-sm">
+        <div className="relative w-full min-w-0 sm:w-auto sm:max-w-sm sm:flex-1">
           <svg
             width="14"
             height="14"
@@ -212,21 +219,23 @@ export function StudentsManager() {
           />
         </div>
 
-        <select
-          value={batch}
-          onChange={(e) => setBatch(e.target.value)}
-          aria-label="Filter by batch"
-          className={`${inputClass} w-auto min-w-[10rem]`}
-        >
-          <option value="">All batches</option>
-          {batches.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
+        <div className="min-w-0 flex-1 sm:min-w-[10rem] sm:flex-none">
+          <select
+            value={batch}
+            onChange={(e) => setBatch(e.target.value)}
+            aria-label="Filter by batch"
+            className={inputClass}
+          >
+            <option value="">All batches</option>
+            {batches.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        <p className="text-[length:var(--text-xs)] tabular-nums text-slate" aria-live="polite">
+        <p className="shrink-0 text-[length:var(--text-xs)] tabular-nums text-slate" aria-live="polite">
           {total} student{total === 1 ? '' : 's'}
         </p>
       </div>
@@ -261,8 +270,68 @@ export function StudentsManager() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-rule bg-paper">
-          <div className="mg-scroll overflow-x-auto">
+        <div className="lg:overflow-hidden lg:rounded-xl lg:border lg:border-rule lg:bg-paper">
+          {/* A card per student below the large breakpoint. The table is
+              820px wide, so on a phone it showed the roll number, the name and
+              half the date of birth, with Edit and Delete a sideways scroll
+              away that nothing on screen hinted at. */}
+          <ul className="space-y-2.5 sm:grid sm:grid-cols-2 sm:items-start sm:gap-3 sm:space-y-0 lg:hidden">
+            {items.map((s, i) => (
+              <motion.li
+                key={s._id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: Math.min(i * 0.02, 0.2), ease: EASE }}
+                className="rounded-xl border border-rule bg-paper p-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[length:var(--text-2xs)] font-semibold uppercase tracking-[0.12em] text-mist">
+                      {s.rollNo}
+                    </p>
+                    <p className="mt-1 text-[length:var(--text-base)] font-medium leading-snug text-ink">
+                      {s.name}
+                    </p>
+                    {s.fatherName && (
+                      <p className="text-[length:var(--text-xs)] text-mist">s/o {s.fatherName}</p>
+                    )}
+                  </div>
+                  {s.batch && <Pill>{s.batch}</Pill>}
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-[length:var(--text-sm)]">
+                  <div className="min-w-0">
+                    <dt className="text-[length:var(--text-2xs)] uppercase tracking-[0.12em] text-mist">
+                      Date of birth
+                    </dt>
+                    <dd className="tabular-nums text-graphite">{s.dob}</dd>
+                  </div>
+                  <div className="min-w-0">
+                    <dt className="text-[length:var(--text-2xs)] uppercase tracking-[0.12em] text-mist">
+                      Branch
+                    </dt>
+                    <dd className="text-graphite">{s.branch || '-'}</dd>
+                  </div>
+                </dl>
+                <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-rule-soft pt-3.5">
+                  <Button
+                    variant="secondary"
+                    type="button"
+                    onClick={() => {
+                      setEditing(s);
+                      setFormError(null);
+                    }}
+                  >
+                    Edit
+                  </Button>
+                  <Button variant="ghost" type="button" className="text-brand" onClick={() => setDeleting(s)}>
+                    Delete
+                  </Button>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+
+          <div className="mg-scroll hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[820px] border-collapse text-left">
               <thead>
                 <tr className="bg-linen">
@@ -338,7 +407,7 @@ export function StudentsManager() {
           </div>
 
           {pages > 1 && (
-            <div className="flex items-center justify-between gap-4 border-t border-rule px-5 py-3">
+            <div className="mt-3 flex items-center justify-between gap-4 rounded-xl border border-rule bg-paper px-3 py-2.5 lg:mt-0 lg:rounded-none lg:border-0 lg:border-t lg:px-5 lg:py-3">
               <Button
                 variant="secondary"
                 type="button"
@@ -374,8 +443,25 @@ export function StudentsManager() {
         }}
         title={editing ? `Edit ${editing.rollNo}` : 'Add student'}
         wide
+        footer={
+          <>
+            <Button
+              variant="secondary"
+              type="button"
+              onClick={() => {
+                setEditing(null);
+                setCreating(false);
+              }}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" form="student-form" loading={saving}>
+              {editing ? 'Save changes' : 'Add student'}
+            </Button>
+          </>
+        }
       >
-        <form onSubmit={save} className="space-y-4">
+        <form id="student-form" onSubmit={save} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field
               label="Roll number"
@@ -447,22 +533,6 @@ export function StudentsManager() {
           </div>
 
           <AnimatePresence>{formError && <Banner tone="error">{formError}</Banner>}</AnimatePresence>
-
-          <div className="flex justify-end gap-2.5 pt-1">
-            <Button
-              variant="secondary"
-              type="button"
-              onClick={() => {
-                setEditing(null);
-                setCreating(false);
-              }}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" loading={saving}>
-              {editing ? 'Save changes' : 'Add student'}
-            </Button>
-          </div>
         </form>
       </Modal>
 

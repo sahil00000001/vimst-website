@@ -167,8 +167,65 @@ export function StaffManager() {
       {loading ? (
         <Spinner label="Loading staff…" />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-rule bg-paper">
-          <div className="mg-scroll overflow-x-auto">
+        <div className="lg:overflow-hidden lg:rounded-xl lg:border lg:border-rule lg:bg-paper">
+          {/* A card per account below the large breakpoint, where the table
+              cut the role in half and kept Edit and Delete off screen. */}
+          <ul className="space-y-2.5 sm:grid sm:grid-cols-2 sm:items-start sm:gap-3 sm:space-y-0 lg:hidden">
+            {items.map((s, i) => (
+              <motion.li
+                key={s.username}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: Math.min(i * 0.03, 0.2), ease: EASE }}
+                className="rounded-xl border border-rule bg-paper p-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[length:var(--text-base)] font-medium leading-snug text-ink">
+                      {s.name}
+                      {s.username === currentUser && (
+                        <span className="ml-1.5 text-[length:var(--text-2xs)] font-normal text-mist">
+                          (you)
+                        </span>
+                      )}
+                    </p>
+                    <p className="mt-0.5 break-all text-[length:var(--text-sm)] text-slate">{s.username}</p>
+                  </div>
+                  <Pill tone={s.role === 'management' ? 'pass' : 'neutral'}>{ROLE_LABEL[s.role]}</Pill>
+                </div>
+                <p className="mt-2.5 text-[length:var(--text-xs)] text-mist">
+                  Last signed in{' '}
+                  <span className="text-graphite">
+                    {s.lastLoginAt ? new Date(s.lastLoginAt).toLocaleDateString() : 'never'}
+                  </span>
+                </p>
+                <div className="mt-3.5 grid grid-cols-2 gap-2 border-t border-rule-soft pt-3.5">
+                  <Button
+                    variant="secondary"
+                    type="button"
+                    onClick={() => {
+                      setEditing(s);
+                      setResetPassword(false);
+                      setFormError(null);
+                    }}
+                  >
+                    Edit
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    type="button"
+                    className="text-brand disabled:opacity-30"
+                    disabled={s.username === currentUser}
+                    onClick={() => setDeleting(s)}
+                  >
+                    Delete
+                  </Button>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+
+          <div className="mg-scroll hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
                 <tr className="bg-linen">
@@ -251,8 +308,25 @@ export function StaffManager() {
           setEditing(null);
         }}
         title={editing ? `Edit ${editing.username}` : 'Add account'}
+        footer={
+          <>
+            <Button
+              variant="secondary"
+              type="button"
+              onClick={() => {
+                setCreating(false);
+                setEditing(null);
+              }}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" form="staff-form" loading={saving}>
+              {editing ? 'Save changes' : 'Create account'}
+            </Button>
+          </>
+        }
       >
-        <form onSubmit={save} className="space-y-4">
+        <form id="staff-form" onSubmit={save} className="space-y-4">
           <Field
             label="Username"
             htmlFor="username"
@@ -300,7 +374,7 @@ export function StaffManager() {
                 type="checkbox"
                 checked={resetPassword}
                 onChange={(e) => setResetPassword(e.target.checked)}
-                className="mt-0.5"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-brand lg:h-4 lg:w-4"
               />
               <span className="text-[length:var(--text-sm)] text-graphite">
                 Reset this account&rsquo;s password
@@ -329,48 +403,38 @@ export function StaffManager() {
           )}
 
           <AnimatePresence>{formError && <Banner tone="error">{formError}</Banner>}</AnimatePresence>
-
-          <div className="flex justify-end gap-2.5 pt-1">
-            <Button
-              variant="secondary"
-              type="button"
-              onClick={() => {
-                setCreating(false);
-                setEditing(null);
-              }}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" loading={saving}>
-              {editing ? 'Save changes' : 'Create account'}
-            </Button>
-          </div>
         </form>
       </Modal>
 
       {/* Password handover */}
-      <Modal open={Boolean(issued)} onClose={() => setIssued(null)} title="Password">
+      <Modal
+        open={Boolean(issued)}
+        onClose={() => setIssued(null)}
+        title="Password"
+        footer={
+          <>
+            <Button
+              variant="secondary"
+              type="button"
+              onClick={() => {
+                if (issued) navigator.clipboard?.writeText(issued.password);
+              }}
+            >
+              Copy
+            </Button>
+            <Button type="button" onClick={() => setIssued(null)}>
+              Done
+            </Button>
+          </>
+        }
+      >
         <p className="text-[length:var(--text-sm)] leading-relaxed text-graphite">
           Give this to <strong className="font-medium text-ink">{issued?.username}</strong>. It is
           shown once and cannot be retrieved again, only reset.
         </p>
-        <p className="mt-4 select-all rounded-lg bg-shell px-4 py-4 text-center font-mono text-[length:var(--text-lg)] tracking-wide text-ink">
+        <p className="mt-4 select-all break-all rounded-lg bg-shell px-4 py-4 text-center font-mono text-[length:var(--text-lg)] tracking-wide text-ink">
           {issued?.password}
         </p>
-        <div className="mt-5 flex justify-end gap-2.5">
-          <Button
-            variant="secondary"
-            type="button"
-            onClick={() => {
-              if (issued) navigator.clipboard?.writeText(issued.password);
-            }}
-          >
-            Copy
-          </Button>
-          <Button type="button" onClick={() => setIssued(null)}>
-            Done
-          </Button>
-        </div>
       </Modal>
 
       <ConfirmModal

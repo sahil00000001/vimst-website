@@ -114,7 +114,7 @@ export function BulkUpload() {
         action={
           <a
             href="/api/admin/template"
-            className="inline-flex items-center gap-2 rounded-lg border border-rule bg-paper px-4 py-2.5 text-[length:var(--text-sm)] font-medium text-ink transition-colors hover:border-ink"
+            className="inline-flex items-center gap-2 rounded-lg border border-rule bg-paper px-4 py-2.5 text-[length:var(--text-sm)] font-medium text-ink transition-colors hover:border-ink max-lg:min-h-11"
           >
             <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path
@@ -175,7 +175,7 @@ export function BulkUpload() {
 
       {/* Step 3: done */}
       {committed ? (
-        <Card className="p-7">
+        <Card className="p-5 sm:p-7">
           <motion.span
             initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -228,7 +228,7 @@ export function BulkUpload() {
             </Button>
             <a
               href="/admin/results"
-              className="inline-flex items-center rounded-lg border border-rule bg-paper px-4 py-2.5 text-[length:var(--text-sm)] font-medium text-ink transition-colors hover:border-ink"
+              className="inline-flex items-center rounded-lg border border-rule bg-paper px-4 py-2.5 text-[length:var(--text-sm)] font-medium text-ink transition-colors hover:border-ink max-lg:min-h-11"
             >
               View results
             </a>
@@ -238,7 +238,7 @@ export function BulkUpload() {
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="lg:col-span-7">
             {/* Drop zone */}
-            <Card className="p-6">
+            <Card className="p-4 sm:p-6">
               <div
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -246,7 +246,7 @@ export function BulkUpload() {
                 }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={onDrop}
-                className={`rounded-xl border-2 border-dashed p-8 text-center transition-colors duration-300 ${
+                className={`rounded-xl border-2 border-dashed p-5 text-center transition-colors duration-300 sm:p-8 ${
                   dragging ? 'border-brand bg-brand-soft/40' : 'border-rule bg-shell'
                 }`}
               >
@@ -276,12 +276,16 @@ export function BulkUpload() {
                     </p>
                   </>
                 ) : (
+                  /* Nothing is dropped on a phone; the file comes from the
+                     phone's own files, or from a mail or chat it arrived in. */
                   <>
                     <p className="font-display text-[length:var(--text-lg)] text-ink">
-                      Drop an .xlsx workbook here
+                      <span className="lg:hidden">Choose an .xlsx workbook</span>
+                      <span className="hidden lg:inline">Drop an .xlsx workbook here</span>
                     </p>
                     <p className="mt-1 text-[length:var(--text-xs)] text-mist">
-                      or choose one from your computer. Up to 8 MB
+                      <span className="lg:hidden">From your files. Up to 8 MB</span>
+                      <span className="hidden lg:inline">or choose one from your computer. Up to 8 MB</span>
                     </p>
                   </>
                 )}
@@ -326,12 +330,12 @@ export function BulkUpload() {
                   transition={{ duration: 0.45, ease: EASE }}
                   className="mt-4 space-y-4"
                 >
-                  <Card className="p-6">
+                  <Card className="p-4 sm:p-6">
                     <h2 className="mb-4 font-display text-[length:var(--text-xl)]">
                       What this file will do
                     </h2>
 
-                    <div className="grid gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-4">
                       {[
                         { label: 'New students', value: preview.summary.studentsNew },
                         { label: 'Updated students', value: preview.summary.studentsUpdated },
@@ -396,9 +400,21 @@ export function BulkUpload() {
                     )}
                   </Card>
 
-                  <Card className="p-6">
+                  <Card className="p-4 sm:p-6">
                     <IssueList issues={preview.issues} inline />
                   </Card>
+
+                  {/* On a phone the button above is a screen back by the time
+                      the summary has been read, so the decision is offered
+                      again where the reading ends. */}
+                  <div className="grid grid-cols-2 gap-2.5 lg:hidden">
+                    <Button variant="secondary" type="button" onClick={reset}>
+                      Start again
+                    </Button>
+                    <Button type="button" onClick={() => send('commit')} loading={busy}>
+                      Confirm and upload
+                    </Button>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -412,7 +428,7 @@ export function BulkUpload() {
 
           {/* Instructions */}
           <div className="lg:col-span-5">
-            <Card className="p-6" delay={0.1}>
+            <Card className="p-5 sm:p-6" delay={0.1}>
               <h2 className="mb-1 font-display text-[length:var(--text-xl)]">
                 How the workbook is read
               </h2>

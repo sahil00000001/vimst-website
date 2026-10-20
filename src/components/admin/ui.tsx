@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -63,8 +63,11 @@ export function Card({
    Form controls
    ------------------------------------------------------------------ */
 
+/* 16px below the large breakpoint: Safari on an iPhone zooms the whole page in
+   on any field set smaller than that, and leaves it zoomed after the keyboard
+   closes. 44px tall there too, the size of a thumb. */
 export const inputClass =
-  'w-full rounded-lg border border-rule bg-shell px-3.5 py-2.5 text-[length:var(--text-sm)] text-ink transition-colors duration-200 placeholder:text-mist focus:border-brand focus:bg-paper focus:outline-none disabled:opacity-60';
+  'min-h-11 w-full rounded-lg border border-rule bg-shell px-3.5 py-2.5 text-[16px] text-ink transition-colors duration-200 placeholder:text-mist focus:border-brand focus:bg-paper focus:outline-none disabled:opacity-60 lg:min-h-0 lg:text-[length:var(--text-sm)]';
 
 export function Field({
   label,
@@ -117,7 +120,7 @@ export function Button({
     <button
       {...rest}
       disabled={rest.disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[length:var(--text-sm)] font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${styles} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[length:var(--text-sm)] font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 max-lg:min-h-11 ${styles} ${className}`}
     >
       {loading && (
         <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current/30 border-t-current" />
@@ -146,8 +149,18 @@ export function Banner({
     info: 'bg-linen text-graphite',
   }[tone];
 
+  /* An error is brought into view when it appears. On a phone the button
+     that caused it is often a screen away -- Save pinned to the foot of a
+     long form, Delete at the bottom of a list -- and the message would
+     otherwise land somewhere nobody is looking. */
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (tone === 'error') ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [tone]);
+
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
@@ -160,7 +173,7 @@ export function Banner({
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss"
-          className="shrink-0 opacity-60 transition-opacity hover:opacity-100"
+          className="-my-2.5 -mr-2.5 flex h-10 w-10 shrink-0 items-center justify-center opacity-60 transition-opacity hover:opacity-100"
         >
           <svg width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden>
             <path d="M1 1l11 11M12 1L1 12" stroke="currentColor" strokeWidth="1.6" />
@@ -227,17 +240,28 @@ export function Pill({
    Modal
    ------------------------------------------------------------------ */
 
+/**
+ * A dialog: a card in the middle of the screen from the small breakpoint up,
+ * and a sheet rising from the foot of the screen on a phone.
+ *
+ * On a phone the sheet's title and `footer` stay put and only the body
+ * scrolls, so Save is under the thumb however long the form is. A result with
+ * eight subjects used to put it a dozen swipes down, past every field.
+ */
 export function Modal({
   open,
   onClose,
   title,
   children,
+  footer,
   wide,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   children: ReactNode;
+  /** The dialog's buttons. A submit button here reaches its form with `form="<id>"`. */
+  footer?: ReactNode;
   wide?: boolean;
 }) {
   useEffect(() => {
@@ -255,7 +279,7 @@ export function Modal({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto p-4 sm:p-8">
+        <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-start sm:overflow-y-auto sm:p-8">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -268,28 +292,39 @@ export function Modal({
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            initial={{ opacity: 0, y: 22, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.99 }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className={`relative my-auto w-full rounded-2xl border border-rule bg-paper shadow-lift ${
+            className={`relative flex max-h-[92dvh] w-full flex-col rounded-t-2xl border border-b-0 border-rule bg-paper shadow-lift sm:my-auto sm:max-h-none sm:rounded-2xl sm:border-b ${
               wide ? 'max-w-3xl' : 'max-w-lg'
             }`}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-rule px-6 py-4">
-              <h2 className="font-display text-[length:var(--text-xl)]">{title}</h2>
+            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-rule py-2 pl-5 pr-2.5 sm:py-3 sm:pl-6 sm:pr-4">
+              <h2 className="min-w-0 truncate font-display text-[length:var(--text-xl)]">{title}</h2>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-slate transition-colors hover:bg-linen hover:text-ink"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate transition-colors hover:bg-linen hover:text-ink"
               >
                 <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden>
                   <path d="M1 1l11 11M12 1L1 12" stroke="currentColor" strokeWidth="1.5" />
                 </svg>
               </button>
             </div>
-            <div className="px-6 py-5">{children}</div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:overflow-visible sm:px-6">
+              {children}
+            </div>
+            {footer && (
+              /* Two equal buttons across the foot of a phone, Save on the
+                 right; to the right of the card from the small breakpoint up.
+                 The home indicator on an iPhone sits under the bottom edge,
+                 so the bar is padded clear of it. */
+              <div className="grid shrink-0 auto-cols-fr grid-flow-col gap-2.5 border-t border-rule px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:flex sm:justify-end sm:border-0 sm:px-6 sm:pb-5 sm:pt-0">
+                {footer}
+              </div>
+            )}
           </motion.div>
         </div>
       )}
@@ -316,16 +351,22 @@ export function ConfirmModal({
   loading?: boolean;
 }) {
   return (
-    <Modal open={open} onClose={onClose} title={title}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title}
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose} type="button">
+            Cancel
+          </Button>
+          <Button variant="danger" onClick={onConfirm} loading={loading} type="button">
+            {confirmLabel}
+          </Button>
+        </>
+      }
+    >
       <p className="text-[length:var(--text-sm)] leading-relaxed text-graphite">{body}</p>
-      <div className="mt-6 flex justify-end gap-2.5">
-        <Button variant="secondary" onClick={onClose} type="button">
-          Cancel
-        </Button>
-        <Button variant="danger" onClick={onConfirm} loading={loading} type="button">
-          {confirmLabel}
-        </Button>
-      </div>
     </Modal>
   );
 }

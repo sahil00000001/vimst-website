@@ -122,7 +122,9 @@ export function Dashboard() {
       ) : (
         stats && (
           <>
-            <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {/* Two by two on a phone: four numbers one under another took a
+                screen and a half to say very little. */}
+            <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
               {tiles.map((tile, i) => (
                 <motion.div
                   key={tile.label}
@@ -132,12 +134,12 @@ export function Dashboard() {
                 >
                   <Link
                     href={tile.href}
-                    className="group block rounded-xl border border-rule bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:border-parchment hover:shadow-lift"
+                    className="group block h-full rounded-xl border border-rule bg-paper p-4 transition-all duration-300 hover:-translate-y-1 hover:border-parchment hover:shadow-lift sm:p-6"
                   >
                     <p className="text-[length:var(--text-2xs)] font-semibold uppercase tracking-[0.14em] text-mist">
                       {tile.label}
                     </p>
-                    <p className="mt-3 font-display text-[length:var(--text-4xl)] leading-none text-ink transition-colors group-hover:text-brand">
+                    <p className="mt-2 font-display text-[length:var(--text-3xl)] leading-none text-ink transition-colors group-hover:text-brand sm:mt-3 sm:text-[length:var(--text-4xl)]">
                       <Counter value={tile.value} />
                     </p>
                     {tile.note && (
@@ -150,7 +152,7 @@ export function Dashboard() {
 
             <div className="grid gap-4 lg:grid-cols-12">
               {/* Results by semester */}
-              <Card className="p-6 lg:col-span-5" delay={0.1}>
+              <Card className="p-5 sm:p-6 lg:col-span-5" delay={0.1}>
                 <h2 className="mb-1 font-display text-[length:var(--text-xl)]">
                   Results by semester
                 </h2>
@@ -189,11 +191,11 @@ export function Dashboard() {
 
               {/* Recent activity */}
               <Card className="lg:col-span-7" delay={0.16}>
-                <div className="flex items-center justify-between gap-4 border-b border-rule px-6 py-4">
+                <div className="flex items-center justify-between gap-4 border-b border-rule px-5 py-2 sm:px-6 sm:py-4">
                   <h2 className="font-display text-[length:var(--text-xl)]">Recently updated</h2>
                   <Link
                     href="/admin/results"
-                    className="text-[length:var(--text-xs)] font-medium text-brand transition-opacity hover:opacity-70"
+                    className="-mr-2 inline-flex min-h-11 items-center px-2 text-[length:var(--text-xs)] font-medium text-brand transition-opacity hover:opacity-70 lg:min-h-0"
                   >
                     View all
                   </Link>
@@ -211,7 +213,7 @@ export function Dashboard() {
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.4, delay: 0.2 + i * 0.04, ease: EASE }}
-                        className="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5"
+                        className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-6"
                       >
                         <div className="min-w-0">
                           <p className="truncate text-[length:var(--text-sm)] font-medium text-ink">
