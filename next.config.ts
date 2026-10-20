@@ -36,6 +36,19 @@ const nextConfig: NextConfig = {
 
   poweredByHeader: false,
 
+  async redirects() {
+    return [
+      /* The page was "Affiliation & Aggregation" until it was renamed
+         "Affiliation / Accreditation". The old address is in search results
+         and in links people have already shared, so it carries on working. */
+      {
+        source: '/affiliation-aggregation',
+        destination: '/affiliation-accreditation',
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

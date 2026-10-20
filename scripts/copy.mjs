@@ -283,7 +283,7 @@ export const HOME_COPY = {
     {
       tag: 'Notice',
       text: 'The AICTE public notice and the UGC letter on the equivalence of degrees awarded through open and distance learning can now be read and downloaded.',
-      href: '/affiliation-aggregation',
+      href: '/affiliation-accreditation',
     },
     {
       tag: 'Programmes',

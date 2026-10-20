@@ -80,7 +80,7 @@ function programmeColumns(): NavColumn[] {
 export function buildNav(): NavItem[] {
   return [
     { label: 'Home', href: '/' },
-    { label: 'Affiliation & Aggregation', href: '/affiliation-aggregation' },
+    { label: 'Affiliation / Accreditation', href: '/affiliation-accreditation' },
     {
       label: 'All Courses',
       href: '/courses',

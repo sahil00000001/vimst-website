@@ -181,8 +181,8 @@ rather than being re-compressed on every run; see `skip` in [`scripts/images.mjs
 
 ### PDFs
 
-The application form (Download Your Form) and the AICTE and UGC notices (Affiliation &
-Aggregation) are PDFs in `public/media/documents/`. Phones cannot be trusted to show a PDF inside a
+The application form (Download Your Form) and the AICTE and UGC notices (Affiliation /
+Accreditation) are PDFs in `public/media/documents/`. Phones cannot be trusted to show a PDF inside a
 page, so the site shows a picture of each page instead, with buttons to download or open the PDF
 itself. After adding or replacing a PDF there, draw its pages again:
 

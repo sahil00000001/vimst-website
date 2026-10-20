@@ -4,7 +4,7 @@ import { PageBanner } from '@/components/PageBanner';
 import { AICTE_NOTICE, fileSize, UGC_NOTICE } from '@/lib/documents';
 
 export const metadata: Metadata = {
-  title: 'Affiliation & Aggregation',
+  title: 'Affiliation / Accreditation',
   description:
     'The AICTE public notice and the UGC notice on the equivalence of degrees, to read online or download as PDFs.',
 };
@@ -16,10 +16,10 @@ export default function AffiliationPage() {
     <>
       <PageBanner
         eyebrow="Academics"
-        title="Affiliation & Aggregation"
+        title="Affiliation / Accreditation"
         intro="Notices from the All India Council for Technical Education and the University Grants Commission. Read them below, or download the original PDFs."
         image="/media/art/about.jpg"
-        crumbs={[{ label: 'Affiliation & Aggregation' }]}
+        crumbs={[{ label: 'Affiliation / Accreditation' }]}
         wide
       />
 
@@ -74,9 +74,11 @@ export default function AffiliationPage() {
                 </div>
               </aside>
 
+              {/* Download only: no Open PDF button, at the institute's
+                  request. */}
               <div className="min-w-0 space-y-14 sm:space-y-20 lg:col-span-8">
                 {DOCUMENTS.map((doc) => (
-                  <DocumentViewer key={doc.id} doc={doc} />
+                  <DocumentViewer key={doc.id} doc={doc} openPdf={false} />
                 ))}
               </div>
             </div>

@@ -36,7 +36,15 @@ function OpenIcon() {
  * row for nothing. Download has the longer label and gets the larger share
  * of the row, so neither wraps on a 320px screen.
  */
-export function DocumentActions({ doc, className = '' }: { doc: SiteDocument; className?: string }) {
+export function DocumentActions({
+  doc,
+  openPdf = true,
+  className = '',
+}: {
+  doc: SiteDocument;
+  openPdf?: boolean;
+  className?: string;
+}) {
   return (
     <div className={`flex gap-2.5 sm:flex-wrap sm:gap-3 ${className}`}>
       <a
@@ -47,15 +55,17 @@ export function DocumentActions({ doc, className = '' }: { doc: SiteDocument; cl
         <DownloadIcon />
         Download PDF
       </a>
-      <a
-        href={doc.pdf}
-        target="_blank"
-        rel="noopener"
-        className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-rule bg-paper px-3 py-3 text-[length:var(--text-sm)] font-medium text-ink transition-colors duration-300 hover:border-ink sm:flex-none sm:px-6"
-      >
-        <OpenIcon />
-        Open PDF
-      </a>
+      {openPdf && (
+        <a
+          href={doc.pdf}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-rule bg-paper px-3 py-3 text-[length:var(--text-sm)] font-medium text-ink transition-colors duration-300 hover:border-ink sm:flex-none sm:px-6"
+        >
+          <OpenIcon />
+          Open PDF
+        </a>
+      )}
     </div>
   );
 }
@@ -72,8 +82,10 @@ export function DocumentActions({ doc, className = '' }: { doc: SiteDocument; cl
  *
  * Each page opens full size on its own when tapped, which on a phone is where
  * pinching to read the small print works best.
+ *
+ * `openPdf={false}` leaves out the Open PDF button and keeps Download PDF.
  */
-export function DocumentViewer({ doc }: { doc: SiteDocument }) {
+export function DocumentViewer({ doc, openPdf = true }: { doc: SiteDocument; openPdf?: boolean }) {
   const total = doc.pages.length;
 
   return (
@@ -91,7 +103,7 @@ export function DocumentViewer({ doc }: { doc: SiteDocument }) {
             {doc.description}
           </p>
         </div>
-        <DocumentActions doc={doc} className="shrink-0" />
+        <DocumentActions doc={doc} openPdf={openPdf} className="shrink-0" />
       </Reveal>
 
       {/* Held to the width at which a scanned A4 page reads at about the
@@ -136,13 +148,13 @@ export function DocumentViewer({ doc }: { doc: SiteDocument }) {
         ))}
       </ol>
 
-      {/* The same two buttons again at the foot, so whoever has just read to
-          the last page does not have to scroll back up for them. */}
+      {/* The same buttons again at the foot, so whoever has just read to the
+          last page does not have to scroll back up for them. */}
       <div className="mt-7 flex flex-col items-center gap-3 border-t border-rule-soft pt-6 text-center sm:mx-auto sm:mt-9 sm:max-w-[860px]">
         <p className="text-[length:var(--text-sm)] text-slate">
           {doc.title} · {fileSize(doc.bytes)}
         </p>
-        <DocumentActions doc={doc} className="w-full sm:w-auto" />
+        <DocumentActions doc={doc} openPdf={openPdf} className="w-full sm:w-auto" />
       </div>
     </article>
   );
