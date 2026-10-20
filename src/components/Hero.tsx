@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { EASE } from './Motion';
-import { imageMeta, Media } from './Media';
+import { Media } from './Media';
 import { VideoFeature } from './VideoFeature';
 import type { HeroSlide } from '@/lib/content';
 import type { VideoSlot } from '@/lib/media';
@@ -151,9 +151,9 @@ export function Hero({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.95, delay: 0.1, ease: EASE }}
           >
-            {/* Over-sized so the parallax shift never exposes an edge. */}
-            <motion.div style={{ y: imageY }} className="absolute -inset-y-[10%] inset-x-0">
-              {video ? (
+            {video ? (
+              /* Over-sized so the parallax shift never exposes an edge. */
+              <motion.div style={{ y: imageY }} className="absolute -inset-y-[10%] inset-x-0">
                 <VideoFeature
                   video={video}
                   priority
@@ -161,84 +161,58 @@ export function Hero({
                   rounded="rounded-none"
                   className="border-0"
                 />
-              ) : (
-                /* Every photograph is mounted from the start and stacked, so
-                   the next one has already loaded by the time it is asked
-                   for and a crossfade never fades into an empty frame. The
-                   one showing drifts slowly closer while it holds; its zoom
-                   only resets once it has faded out, so the reset is never
-                   seen. */
-                slides.map((slide, i) => {
-                  const on = i === index;
-                  const meta = imageMeta(slide.src);
-                  const whole = slide.whole || (meta ? meta.height > meta.width : false);
-                  return (
-                    <motion.div
-                      key={slide.src}
-                      className="absolute inset-0"
-                      aria-hidden={!on}
-                      initial={false}
-                      animate={{
-                        opacity: on ? 1 : 0,
-                        scale: on ? 1.07 : 1,
-                        transition: {
-                          opacity: { duration: FADE, ease: EASE },
-                          scale: on
-                            ? { duration: INTERVAL / 1000 + FADE, ease: 'linear' }
-                            : { delay: FADE, duration: 0 },
-                        },
-                      }}
-                      style={{ zIndex: on ? 1 : 0 }}
-                    >
-                      {whole ? (
-                        /* A picture whose subject runs to its edges, cropped
-                           to this frame, loses the head or the foot -- for the
-                           statue, the turban or the name on its plinth. So it
-                           is shown whole, over a wash of its own colours: the
-                           blur placeholder, sixteen pixels wide, stretched and
-                           softened to fill the frame at no cost in bytes.
+              </motion.div>
+            ) : (
+              /* Every photograph is mounted from the start and stacked, so
+                 the next one has already loaded by the time it is asked
+                 for and a crossfade never fades into an empty frame. The
+                 one showing drifts slowly closer while it holds; its zoom
+                 only resets once it has faded out, so the reset is never
+                 seen.
 
-                           The picture is held to the part of this oversized
-                           layer the frame actually shows (it overhangs by a
-                           tenth of the frame top and bottom), with room for
-                           the slow zoom. Its foot stops a little above the
-                           frame's, so the label comes in under the statue's
-                           nameplate rather than across it at every width. */
-                        <>
-                          <div
-                            aria-hidden
-                            className="absolute inset-0 scale-125 bg-cover bg-center blur-2xl"
-                            style={{ backgroundImage: meta?.blurDataURL ? `url(${meta.blurDataURL})` : undefined }}
-                          />
-                          <div aria-hidden className="absolute inset-0 bg-ink/15" />
-                          <div className="absolute inset-x-0 top-[11.5%] bottom-[calc(8.333%+2.25rem)]">
-                            <Media
-                              src={slide.src}
-                              alt={slide.label}
-                              fill
-                              priority={i === 0}
-                              loading={i === 0 ? undefined : 'eager'}
-                              sizes="(max-width: 1024px) 70vw, 36vw"
-                              className="object-contain drop-shadow-[0_14px_28px_rgba(22,21,26,0.35)]"
-                            />
-                          </div>
-                        </>
-                      ) : (
-                        <Media
-                          src={slide.src}
-                          alt={slide.label}
-                          fill
-                          priority={i === 0}
-                          loading={i === 0 ? undefined : 'eager'}
-                          sizes="(max-width: 1024px) 100vw, 58vw"
-                          className="object-cover"
-                        />
-                      )}
-                    </motion.div>
-                  );
-                })
-              )}
-            </motion.div>
+                 Each is over-sized so the parallax shift never exposes an
+                 edge, which costs a tenth of the frame off its top and its
+                 foot. A picture marked `whole` cannot spare that -- the
+                 statue fills its photograph from the turban to the plinth --
+                 so it sits still, cut to the frame and nothing more, and its
+                 zoom grows from the top edge so the turban never leaves. */
+              slides.map((slide, i) => {
+                const on = i === index;
+                return (
+                  <motion.div
+                    key={slide.src}
+                    className={slide.whole ? 'absolute inset-0' : 'absolute -inset-y-[10%] inset-x-0'}
+                    aria-hidden={!on}
+                    initial={false}
+                    animate={{
+                      opacity: on ? 1 : 0,
+                      scale: on ? 1.07 : 1,
+                      transition: {
+                        opacity: { duration: FADE, ease: EASE },
+                        scale: on
+                          ? { duration: INTERVAL / 1000 + FADE, ease: 'linear' }
+                          : { delay: FADE, duration: 0 },
+                      },
+                    }}
+                    style={
+                      slide.whole
+                        ? { zIndex: on ? 1 : 0, originY: 0 }
+                        : { zIndex: on ? 1 : 0, y: imageY }
+                    }
+                  >
+                    <Media
+                      src={slide.src}
+                      alt={slide.label}
+                      fill
+                      priority={i === 0}
+                      loading={i === 0 ? undefined : 'eager'}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                );
+              })
+            )}
 
             {/* Deeper at the foot, where the label and the controls sit, so
                 white type reads over a sky or a white lab coat alike. */}
@@ -248,7 +222,13 @@ export function Hero({
               <div className="absolute inset-x-0 bottom-0 z-[3] flex items-end justify-between gap-3 p-3.5 sm:p-5">
                 <div className="min-w-0">
                   {/* The label for the picture showing, in the site's gold
-                      hairline style, brought in just after the picture. */}
+                      hairline style, brought in just after the picture.
+
+                      A picture shown whole runs to the foot of the frame, so
+                      its subject is under the label; the statue's nameplate
+                      sits right there and reads the same words, and the two
+                      crossed. So a whole picture keeps only its count on
+                      screen, and its name for screen readers. */}
                   <div className="relative h-5 overflow-hidden sm:h-6">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.p
@@ -259,7 +239,11 @@ export function Hero({
                         exit={{ opacity: 0, y: -8, transition: { duration: 0.3, ease: EASE } }}
                       >
                         <span className="h-px w-5 bg-gold" aria-hidden />
-                        {slides[index].label}
+                        {slides[index].whole ? (
+                          <span className="sr-only">{slides[index].label}</span>
+                        ) : (
+                          slides[index].label
+                        )}
                         <span className="font-normal tabular-nums tracking-[0.1em] text-paper/60">
                           {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
                         </span>

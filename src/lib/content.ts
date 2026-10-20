@@ -35,7 +35,11 @@ export type EditorialPage = {
 export type HeroSlide = {
   src: string;
   label: string;
-  /** Shown whole instead of cropped to the frame. Always the case for a portrait. */
+  /**
+   * Held still and cut only to the frame, instead of losing its top and foot
+   * to the parallax. Its name is then read out but not set over it, since the
+   * picture runs under where the label sits.
+   */
   whole?: boolean;
 };
 

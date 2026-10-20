@@ -324,14 +324,18 @@ const homeSection = (re) =>
  * photograph here that is at least 1400px wide: the frame runs the full width
  * of a desktop column.
  *
- * `whole` shows a picture entire on a blurred backdrop of its own colours
- * instead of cropping it to the frame, which is wider than a 3:2 photograph
- * on a desktop. The statue fills its photograph from the turban to the foot
- * of the plinth, so cropped it lost one or the other. A portrait photograph
- * is always shown this way.
+ * `whole` holds a picture still and cuts it to the frame alone, rather than
+ * to the over-sized parallax layer the others sit in, which loses a tenth off
+ * the top and the foot. The statue fills its photograph from the turban to the
+ * foot of the plinth, so it could spare neither. Its photograph is 2:1, the
+ * shape of the desktop frame: the 3:2 original was widened by stretching only
+ * the bare wall and floor either side of the plinth, so it fills the frame
+ * edge to edge with the statue, the plinth and the plants left as they were.
+ * The plinth then runs under the label, so the label is left to screen
+ * readers: the nameplate on the plinth already says the same thing.
  */
 const carousel = [
-  { src: '/media/hero/vivekananda-statue.jpg', label: 'Swami Vivekananda', whole: true },
+  { src: '/media/hero/vivekananda-statue-wide.jpg', label: 'Swami Vivekananda', whole: true },
   { src: '/media/hero/campus-gate.jpg', label: 'Campus entrance' },
   { src: '/media/hero/campus-block.jpg', label: 'Academic block' },
   { src: '/media/hero/engineering-lab.jpg', label: 'Engineering lab' },
