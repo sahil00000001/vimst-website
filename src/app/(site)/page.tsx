@@ -30,6 +30,9 @@ const directorOpening = page('directorMessage')
   .slice(0, 3)
   .join(' ');
 
+/** The recognition grid on this page leaves out AICTE, at the institute's request. */
+const HOME_ACCREDITATIONS = accreditations.filter((a) => a.abbr !== 'AICTE');
+
 const DIRECTOR = {
   title: "Director's Message",
   href: '/director-message',
@@ -250,7 +253,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Recognition. Twelve bodies is a lot of small print, and it is also the
+      {/* Recognition. Eleven bodies is a lot of small print, and it is also the
           most load-bearing thing on the page for someone deciding whether a
           qualification from here will count for anything. Set as a grid of
           short forms with the full name under each, it reads at a glance and
@@ -271,7 +274,7 @@ export default function HomePage() {
           </Reveal>
 
           <Stagger className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
-            {accreditations.map((a) => (
+            {HOME_ACCREDITATIONS.map((a) => (
               <StaggerItem key={a.abbr}>
                 <div className="flex h-full flex-col gap-1 rounded-xl border border-rule bg-paper p-3.5 sm:p-4">
                   <p className="font-display text-[length:var(--text-base)] leading-snug text-brand">
