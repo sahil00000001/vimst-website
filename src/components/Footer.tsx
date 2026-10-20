@@ -75,11 +75,16 @@ export function Footer() {
             )}
           </Reveal>
 
-          <Reveal className="lg:col-span-2" from="up" delay={0.06}>
+          {/* Below the large breakpoint each list takes the full width and
+              sets its links two to a row, in line with the contact grid
+              under it. Side by side, the two-link Institute list sat beside
+              the five-link Admission one with three rows of empty paper
+              under it. */}
+          <Reveal className="col-span-2 lg:col-span-2" from="up" delay={0.06}>
             <h3 className="mb-3 text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.13em] text-brand">
               Institute
             </h3>
-            <ul>
+            <ul className="grid grid-cols-2 gap-x-5 lg:block">
               {USEFUL.map((l) => (
                 <li key={l.href}>
                   <Link
@@ -93,11 +98,11 @@ export function Footer() {
             </ul>
           </Reveal>
 
-          <Reveal className="lg:col-span-3" from="up" delay={0.12}>
+          <Reveal className="col-span-2 lg:col-span-3" from="up" delay={0.12}>
             <h3 className="mb-3 text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.13em] text-brand">
               Admission
             </h3>
-            <ul>
+            <ul className="grid grid-cols-2 gap-x-5 lg:block">
               {ADMISSION.map((l) => (
                 <li key={l.href}>
                   <Link
