@@ -124,7 +124,7 @@ export function Navbar({ nav }: { nav: NavItem[] }) {
                  so a 390px phone gets 78px and a 430px one 86px rather than
                  every phone being held down to the narrowest one.
 
-                 The dip at `xl` is deliberate: that is where the nine nav
+                 The dip at `xl` is deliberate: that is where the seven nav
                  items and the button appear and start competing for the same
                  row. It grows again at `2xl`, but only as far as the row
                  still holds everything: at the old 112px the mark alone took
@@ -155,7 +155,7 @@ export function Navbar({ nav }: { nav: NavItem[] }) {
                     href={item.href}
                     onFocus={() => setOpen(hasMenu ? item.label : null)}
                     aria-expanded={hasMenu ? showing : undefined}
-                    /* Nine items and the button share the row with the mark,
+                    /* Seven items and the button share the row with the mark,
                        so the type is a touch under the body size and the
                        padding is held close. Measured from 1280px to 1920px:
                        any looser and the row runs past the edge of the page

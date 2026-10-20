@@ -92,8 +92,8 @@ export function buildNav(): NavItem[] {
        holding one link is just a link with an extra click in front of it. */
     { label: 'Check Your Result', href: '/enrollment-verification' },
     { label: 'Download Your Form', href: '/download-form' },
-    { label: 'Placements', href: '/placement' },
-    { label: 'Gallery', href: '/photo-gallery' },
+    /* No Placements or Gallery here, at the institute's request. Both
+       pages still exist, and the home page's Campus life cards lead to them. */
     { label: 'Contact', href: '/contact' },
   ];
 }
