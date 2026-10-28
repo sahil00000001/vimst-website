@@ -16,63 +16,28 @@ function DownloadIcon() {
   );
 }
 
-function OpenIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden className="shrink-0">
-      <path
-        d="M7.5 1.5h4v4M11.5 1.5L6 7M5 2.5H2.5a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V8"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 /**
- * Download and open, side by side from the narrowest screen up: two short
- * buttons sit comfortably in a phone's width, and stacked they cost a second
- * row for nothing. Download has the longer label and gets the larger share
- * of the row, so neither wraps on a 320px screen.
+ * Download only, with no Open PDF button beside it, at the institute's
+ * request. Full width on a phone, where it is the one thing in its row.
  */
-export function DocumentActions({
-  doc,
-  openPdf = true,
-  className = '',
-}: {
-  doc: SiteDocument;
-  openPdf?: boolean;
-  className?: string;
-}) {
+export function DocumentActions({ doc, className = '' }: { doc: SiteDocument; className?: string }) {
   return (
-    <div className={`flex gap-2.5 sm:flex-wrap sm:gap-3 ${className}`}>
+    <div className={`flex ${className}`}>
       <a
         href={doc.pdf}
         download={doc.downloadAs}
-        className="inline-flex min-h-12 flex-[1.3_1_0%] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-3 py-3 text-[length:var(--text-sm)] font-medium text-paper transition-colors duration-300 hover:bg-brand-deep sm:flex-none sm:px-6"
+        className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand px-3 py-3 text-[length:var(--text-sm)] font-medium text-paper transition-colors duration-300 hover:bg-brand-deep sm:flex-none sm:px-6"
       >
         <DownloadIcon />
         Download PDF
       </a>
-      {openPdf && (
-        <a
-          href={doc.pdf}
-          target="_blank"
-          rel="noopener"
-          className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-rule bg-paper px-3 py-3 text-[length:var(--text-sm)] font-medium text-ink transition-colors duration-300 hover:border-ink sm:flex-none sm:px-6"
-        >
-          <OpenIcon />
-          Open PDF
-        </a>
-      )}
     </div>
   );
 }
 
 /**
  * A PDF shown on the page, one picture per page, with the file itself to
- * download or open.
+ * download.
  *
  * Not an <iframe>. A phone cannot be relied on to draw a PDF inside a page --
  * Chrome on Android leaves the frame empty and Safari on iOS stops after the
@@ -83,9 +48,10 @@ export function DocumentActions({
  * Each page opens full size on its own when tapped, which on a phone is where
  * pinching to read the small print works best.
  *
- * `openPdf={false}` leaves out the Open PDF button and keeps Download PDF.
+ * `download={false}` leaves out the Download PDF buttons, so the document
+ * can only be read on the page.
  */
-export function DocumentViewer({ doc, openPdf = true }: { doc: SiteDocument; openPdf?: boolean }) {
+export function DocumentViewer({ doc, download = true }: { doc: SiteDocument; download?: boolean }) {
   const total = doc.pages.length;
 
   return (
@@ -103,7 +69,7 @@ export function DocumentViewer({ doc, openPdf = true }: { doc: SiteDocument; ope
             {doc.description}
           </p>
         </div>
-        <DocumentActions doc={doc} openPdf={openPdf} className="shrink-0" />
+        {download && <DocumentActions doc={doc} className="shrink-0" />}
       </Reveal>
 
       {/* Held to the width at which a scanned A4 page reads at about the
@@ -148,14 +114,16 @@ export function DocumentViewer({ doc, openPdf = true }: { doc: SiteDocument; ope
         ))}
       </ol>
 
-      {/* The same buttons again at the foot, so whoever has just read to the
-          last page does not have to scroll back up for them. */}
-      <div className="mt-7 flex flex-col items-center gap-3 border-t border-rule-soft pt-6 text-center sm:mx-auto sm:mt-9 sm:max-w-[860px]">
-        <p className="text-[length:var(--text-sm)] text-slate">
-          {doc.title} · {fileSize(doc.bytes)}
-        </p>
-        <DocumentActions doc={doc} openPdf={openPdf} className="w-full sm:w-auto" />
-      </div>
+      {/* The same button again at the foot, so whoever has just read to the
+          last page does not have to scroll back up for it. */}
+      {download && (
+        <div className="mt-7 flex flex-col items-center gap-3 border-t border-rule-soft pt-6 text-center sm:mx-auto sm:mt-9 sm:max-w-[860px]">
+          <p className="text-[length:var(--text-sm)] text-slate">
+            {doc.title} · {fileSize(doc.bytes)}
+          </p>
+          <DocumentActions doc={doc} className="w-full sm:w-auto" />
+        </div>
+      )}
     </article>
   );
 }
