@@ -45,6 +45,12 @@ const NOT_FOUND: LookupFailure = {
   error: 'No record matched those details. Check the enrollment number and date of birth.',
 };
 
+/** "2000-01-01" -> "01-01-2000": day first, the way the date was typed in. */
+function displayDate(iso: string) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : iso;
+}
+
 function parseIdentity(rollNoRaw: unknown, dobRaw: unknown) {
   const rollNo = normaliseRollNo(rollNoRaw);
   const dob = normaliseDob(dobRaw);
@@ -146,7 +152,7 @@ export async function lookupMarksheet(
       name: student.name,
       rollNo: student.roll_no,
       fatherName: student.father_name,
-      dob: student.dob,
+      dob: displayDate(student.dob),
       batch: student.batch,
       className: student.class_name,
       branch: student.branch,

@@ -37,15 +37,17 @@ export type MarksheetData = {
 /* A4 at 72dpi, and the institute's brand. */
 const PAGE = { width: 595.28, height: 841.89 };
 const MARGIN = 42;
-/* The institute navy, #072151, for the headings and the mark. */
-const NAVY = rgb(0.027, 0.129, 0.318);
-/* A fail stays red. It is the one thing on the sheet that has to be read
-   as bad news at a glance, and navy would quietly remove that. */
-const FAIL = rgb(0.69, 0.06, 0.16);
+/* Two inks, as on the screen. What is printed the same on every sheet --
+   labels, headings, subjects, maximum marks -- is in the institute blue.
+   What belongs to this student -- their details, the marks they obtained,
+   the result -- is in black, so it reads as filled in. The blue is the
+   brand's hue lifted a little (#0e398d, the site's brand-ink): at these
+   sizes the navy itself, #072151, cannot be told from black. */
+const BLUE = rgb(0.055, 0.224, 0.553);
 const INK = rgb(0.09, 0.08, 0.1);
-const SLATE = rgb(0.42, 0.42, 0.45);
 const RULE = rgb(0.85, 0.83, 0.79);
-const WASH = rgb(0.96, 0.955, 0.945);
+/* The site's light blue, #eaeef7, behind headings and totals. */
+const WASH = rgb(0.918, 0.933, 0.969);
 
 let logoCache: Uint8Array | null | undefined;
 
@@ -112,7 +114,7 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
       width: logoWidth,
       height: scaled.height,
     });
-    y -= scaled.height + 14;
+    y -= scaled.height + 24;
   } else {
     const title = 'VIVEKANANDA';
     const size = 20;
@@ -121,22 +123,13 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
       y: y - size,
       size,
       font: serif,
-      color: NAVY,
+      color: BLUE,
     });
-    y -= size + 16;
+    y -= size + 24;
   }
 
-  const subtitle = 'INSTITUTE OF MANAGEMENT SCIENCE AND TECHNOLOGY';
-  page.drawText(subtitle, {
-    x: (PAGE.width - body.widthOfTextAtSize(subtitle, 8)) / 2,
-    y,
-    size: 8,
-    font: body,
-    color: SLATE,
-  });
-  y -= 22;
-
-  /* Document title */
+  /* Document title. The institute's full name is already in the mark above,
+     so it is not repeated as a line of text. */
   const docTitle = 'STATEMENT OF MARKS';
   const titleWidth = bold.widthOfTextAtSize(docTitle, 12);
   page.drawRectangle({
@@ -151,14 +144,14 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
     y: y + 1,
     size: 12,
     font: bold,
-    color: NAVY,
+    color: BLUE,
   });
   y -= 34;
 
   /* Student details, two columns */
   const details: [string, string][] = [
     ['Name of the student', data.name],
-    ['Roll number', data.rollNo],
+    ['Enrollment no.', data.rollNo],
     ["Father's name", data.fatherName || '-'],
     ['Date of birth', data.dob],
     ['Class', data.className || '-'],
@@ -191,7 +184,7 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
       y: rowTop - 10,
       size: 6,
       font: bold,
-      color: SLATE,
+      color: BLUE,
     });
     page.drawText(fit(value, body, 9.5, colWidth - 22), {
       x,
@@ -222,12 +215,14 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
   y -= detailRows * rowHeight + 24;
 
   /* Subject table */
+  /* Each column carries its own ink: the code, subject and maximum are the
+     same on every student's sheet, the obtained marks and result are theirs. */
   const cols = [
-    { key: 'code', label: 'CODE', width: 62, align: 'left' as const },
-    { key: 'subject', label: 'SUBJECT', width: width - 62 - 58 - 58 - 66, align: 'left' as const },
-    { key: 'total', label: 'MAX', width: 58, align: 'right' as const },
-    { key: 'obtained', label: 'OBTAINED', width: 58, align: 'right' as const },
-    { key: 'grade', label: 'RESULT', width: 66, align: 'right' as const },
+    { key: 'code', label: 'CODE', width: 62, align: 'left' as const, color: BLUE },
+    { key: 'subject', label: 'SUBJECT', width: width - 62 - 58 - 58 - 66, align: 'left' as const, color: BLUE },
+    { key: 'total', label: 'MAX', width: 58, align: 'right' as const, color: BLUE },
+    { key: 'obtained', label: 'OBTAINED', width: 58, align: 'right' as const, color: INK },
+    { key: 'grade', label: 'RESULT', width: 66, align: 'right' as const, color: INK },
   ];
 
   const drawRow = (
@@ -249,7 +244,7 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
         y: top - opts.height + (opts.height - opts.size) / 2 + 1.5,
         size: opts.size,
         font: opts.font,
-        color: opts.color ?? INK,
+        color: opts.color ?? col.color,
       });
       x += col.width;
     });
@@ -265,7 +260,7 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
   drawRow(page, y, cols.map((c) => c.label), {
     font: bold,
     size: 6.5,
-    color: SLATE,
+    color: BLUE,
     fill: WASH,
     height: headerHeight,
   });
@@ -284,7 +279,7 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
         String(s.obtainedMarks),
         ratio >= 0.35 ? 'Pass' : 'Fail',
       ],
-      { font: body, size: 9, height: bodyRowHeight, color: ratio >= 0.35 ? INK : FAIL }
+      { font: body, size: 9, height: bodyRowHeight }
     );
     y -= bodyRowHeight;
   }
@@ -328,13 +323,13 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
 
   summary.forEach(([label, value], i) => {
     const x = inner.left + i * summaryWidth + 10;
-    page.drawText(label.toUpperCase(), { x, y: y - 15, size: 6, font: bold, color: SLATE });
+    page.drawText(label.toUpperCase(), { x, y: y - 15, size: 6, font: bold, color: BLUE });
     page.drawText(fit(value, bold, 10, summaryWidth - 22), {
       x,
       y: y - 30,
       size: 10,
       font: bold,
-      color: label === 'Final result' && data.finalResult !== 'PASS' ? FAIL : INK,
+      color: INK,
     });
     if (i > 0) {
       page.drawLine({
@@ -353,7 +348,7 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
     start: { x: inner.right - 150, y },
     end: { x: inner.right, y },
     thickness: 0.75,
-    color: INK,
+    color: BLUE,
   });
   const sig = 'SIGNATURE OF THE PRINCIPAL';
   page.drawText(sig, {
@@ -361,11 +356,11 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
     y: y - 12,
     size: 7,
     font: body,
-    color: SLATE,
+    color: BLUE,
   });
 
   /* Footer */
-  const generated = new Date().toISOString().slice(0, 10);
+  const generated = new Date().toISOString().slice(0, 10).split('-').reverse().join('-');
   const note =
     'This statement was generated from the institute record system and is valid without a physical signature.';
   page.drawText(fit(note, body, 6.5, width), {
@@ -373,7 +368,7 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
     y: MARGIN + 6,
     size: 6.5,
     font: body,
-    color: SLATE,
+    color: BLUE,
   });
   const stamp = `Generated ${generated}`;
   page.drawText(stamp, {
@@ -381,7 +376,7 @@ export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array
     y: MARGIN + 6,
     size: 6.5,
     font: body,
-    color: SLATE,
+    color: BLUE,
   });
 
   return pdf.save();

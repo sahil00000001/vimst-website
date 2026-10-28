@@ -36,6 +36,9 @@
   --color-brand: #072151;
   --color-brand-deep: #04152f;
   --color-brand-soft: #eaeef7;
+  /* The brand's hue, lifted for small text: at label sizes the navy itself
+     reads as black, and the statement of marks needs its blue to show. */
+  --color-brand-ink: #0e398d;
 
   --color-gold: #d09e31;
   --color-gold-deep: #8c6715;
