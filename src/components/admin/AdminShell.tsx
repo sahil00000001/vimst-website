@@ -80,9 +80,9 @@ export function AdminShell({
         <Link href="/" className="block" aria-label="Back to the public site">
           <Media
             src="/media/logo-wordmark.png"
-            alt="VIMST"
+            alt="SVNI"
             width={1200}
-            height={416}
+            height={372}
             className="h-11 w-auto"
           />
         </Link>
@@ -211,7 +211,7 @@ export function AdminShell({
               <path d="M0 1h18M0 6h18M0 11h12" stroke="currentColor" strokeWidth="1.4" />
             </svg>
           </button>
-          <p className="text-[length:var(--text-sm)] font-semibold text-ink">VIMST Admin</p>
+          <p className="text-[length:var(--text-sm)] font-semibold text-ink">SVNI Admin</p>
         </header>
 
         {/* Clear of the tab bar below the large breakpoint. */}

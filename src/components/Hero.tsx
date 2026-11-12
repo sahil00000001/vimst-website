@@ -124,7 +124,7 @@ export function Hero({
       aria-label="Campus highlights"
     >
       <h1 className="sr-only">
-        Vivekananda Institute of Management Science and Technology
+        Swami Vivekananda National Institute
       </h1>
 
       <div className="shell grid gap-4 pb-7 pt-5 sm:gap-6 sm:pb-10 sm:pt-7 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:pb-8 lg:pt-6">

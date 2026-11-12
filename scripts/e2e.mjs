@@ -319,7 +319,7 @@ try {
     check('it really is a PDF', buf.subarray(0, 5).toString() === '%PDF-', buf.subarray(0, 8).toString());
     check(
       'it is sent as an attachment named for the student',
-      (res.headers.get('content-disposition') ?? '').includes('VIMST-marksheet-MG2024001-semester-I.pdf'),
+      (res.headers.get('content-disposition') ?? '').includes('SVNI-marksheet-MG2024001-semester-I.pdf'),
       res.headers.get('content-disposition')
     );
     const wrong = await fetch(

@@ -285,7 +285,7 @@ export async function parseWorkbook(buffer: ArrayBuffer): Promise<ParsedImport> 
 /** Builds the downloadable template, pre-filled with one example row per sheet. */
 export async function buildTemplate(): Promise<ArrayBuffer> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'VIMST Admin';
+  workbook.creator = 'SVNI Admin';
   workbook.created = new Date();
 
   const styleHeader = (sheet: ExcelJS.Worksheet) => {

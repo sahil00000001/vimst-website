@@ -65,7 +65,7 @@ export const PAGE_COPY = {
     {
       heading: 'About the institute',
       lines: [
-        'Established in 1997, Vivekananda Institute of Management Science and Technology is an educational institution committed to promoting accessible, structured, and career-oriented education. The Institute aims to provide learners with opportunities to develop academic knowledge, professional competencies, practical understanding, and skills relevant to the evolving requirements of higher education and the professional world.',
+        'Established in 1997, Swami Vivekananda National Institute is an educational institution committed to promoting accessible, structured, and career-oriented education. The Institute aims to provide learners with opportunities to develop academic knowledge, professional competencies, practical understanding, and skills relevant to the evolving requirements of higher education and the professional world.',
         'The Institute offers a range of educational programmes through Regular and Part-Time modes, providing flexibility to students and working professionals who wish to pursue their academic and professional development alongside their other commitments.',
         'With an emphasis on quality-oriented education, continuous learning, professional development, and practical exposure, the Institute strives to create a learning environment that encourages academic growth, discipline, confidence, and responsible professional conduct.',
         "The Institute's profile includes associations, certifications, quality frameworks, and references to various educational, management, quality-assurance, and accreditation organisations, as applicable to the respective programmes and certifications.",
@@ -112,7 +112,7 @@ export const PAGE_COPY = {
     {
       heading: 'Our commitment',
       lines: [
-        'At Vivekananda Institute of Management Science and Technology, we believe that education plays a vital role in shaping individuals and contributing to the development of society.',
+        'At Swami Vivekananda National Institute, we believe that education plays a vital role in shaping individuals and contributing to the development of society.',
         'Our commitment is to provide an environment that encourages learning, professional development, discipline, innovation, integrity, and continuous improvement.',
         'We aspire to empower learners with the knowledge, skills, confidence, and values required to pursue their academic and professional aspirations and become responsible contributors to society.',
       ],
@@ -180,7 +180,7 @@ export const PAGE_COPY = {
     {
       heading: 'Our quality policy',
       lines: [
-        'Vivekananda Institute of Management Science and Technology is committed to maintaining a systematic and quality-oriented approach towards education and institutional practices.',
+        'Swami Vivekananda National Institute is committed to maintaining a systematic and quality-oriented approach towards education and institutional practices.',
       ],
     },
     {
@@ -237,15 +237,15 @@ export const PAGE_COPY = {
     {
       heading: null,
       lines: [
-        'It gives me immense pleasure to welcome you to Vivekananda Institute of Management Science and Technology (VIMST).',
-        'At VIMST, we believe that education is not merely the acquisition of knowledge, but a continuous process of developing competence, character, confidence, and a strong sense of responsibility. Our endeavour is to create an academic environment where students are encouraged to think independently, develop professional skills, embrace innovation, and prepare themselves to meet the evolving demands of the professional world.',
+        'It gives me immense pleasure to welcome you to Swami Vivekananda National Institute (SVNI).',
+        'At SVNI, we believe that education is not merely the acquisition of knowledge, but a continuous process of developing competence, character, confidence, and a strong sense of responsibility. Our endeavour is to create an academic environment where students are encouraged to think independently, develop professional skills, embrace innovation, and prepare themselves to meet the evolving demands of the professional world.',
         'Since our establishment, we have remained committed to promoting quality education, academic excellence, professional development, and ethical values. Our academic approach focuses on combining sound theoretical knowledge with practical exposure so that learners can confidently apply their knowledge in real-world situations.',
         'We are committed to providing our students with a supportive and intellectually stimulating learning environment through dedicated faculty, structured academic programmes, professional guidance, and opportunities for overall development. We also encourage our students to cultivate leadership qualities, teamwork, communication skills, creativity, and a lifelong commitment to learning.',
-        'Inspired by the ideals and vision of Swami Vivekananda, VIMST strives to nurture individuals who are not only professionally capable but also socially responsible and value-driven. We believe that true education empowers individuals to discover their potential and contribute meaningfully to society.',
-        'I invite students, parents, academic professionals, and all stakeholders to become a part of the VIMST family and join us in our journey towards creating a future driven by knowledge, innovation, integrity, and excellence.',
+        'Inspired by the ideals and vision of Swami Vivekananda, SVNI strives to nurture individuals who are not only professionally capable but also socially responsible and value-driven. We believe that true education empowers individuals to discover their potential and contribute meaningfully to society.',
+        'I invite students, parents, academic professionals, and all stakeholders to become a part of the SVNI family and join us in our journey towards creating a future driven by knowledge, innovation, integrity, and excellence.',
         'With best wishes for a bright and successful future.',
         'Director',
-        'Vivekananda Institute of Management Science and Technology (VIMST)',
+        'Swami Vivekananda National Institute (SVNI)',
       ],
     },
   ],
@@ -257,17 +257,17 @@ export const PAGE_COPY = {
 
 export const HOME_COPY = {
   about:
-    'Established in 1997, Vivekananda Institute of Management Science and Technology is an educational institution committed to promoting accessible, structured, and career-oriented education. Programmes are offered through Regular and Part-Time modes, giving students and working professionals the flexibility to pursue their academic and professional development alongside their other commitments. Our faculty come from the pool of Professors, Associate Professors and Assistant Professors under the Department of Technical Education.',
+    'Established in 1997, Swami Vivekananda National Institute is an educational institution committed to promoting accessible, structured, and career-oriented education. Programmes are offered through Regular and Part-Time modes, giving students and working professionals the flexibility to pursue their academic and professional development alongside their other commitments. Our faculty come from the pool of Professors, Associate Professors and Assistant Professors under the Department of Technical Education.',
 
   director:
-    'It gives me immense pleasure to welcome you to Vivekananda Institute of Management Science and Technology (VIMST).',
+    'It gives me immense pleasure to welcome you to Swami Vivekananda National Institute (SVNI).',
 
   /* The notice board. Each runs past in turn, so every one says what it is in
      its tag and where to go next in its link. */
   news: [
     {
       tag: 'Admissions',
-      text: 'Admissions are open for the new session. Vivekananda Institute of Management Science and Technology offers a wide range of undergraduate and postgraduate courses in engineering and management. Fill in the enquiry form and one of our counsellors will contact you.',
+      text: 'Admissions are open for the new session. Swami Vivekananda National Institute offers a wide range of undergraduate and postgraduate courses in engineering and management. Fill in the enquiry form and one of our counsellors will contact you.',
       href: '/contact',
     },
     {

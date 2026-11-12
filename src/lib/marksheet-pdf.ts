@@ -78,9 +78,9 @@ function fit(text: string, font: PDFFont, size: number, maxWidth: number) {
 export async function buildMarksheetPdf(data: MarksheetData): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(`Statement of Marks, ${data.rollNo}, Semester ${data.semester}`);
-  pdf.setAuthor('Vivekananda Institute of Management Science and Technology');
+  pdf.setAuthor('Swami Vivekananda National Institute');
   pdf.setSubject('Statement of Marks');
-  pdf.setProducer('VIMST');
+  pdf.setProducer('SVNI');
   pdf.setCreationDate(new Date());
 
   const body = await pdf.embedFont(StandardFonts.Helvetica);

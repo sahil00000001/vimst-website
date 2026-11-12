@@ -7,7 +7,7 @@ import { PageBanner } from '@/components/PageBanner';
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Get in touch with Vivekananda Institute of Management Science and Technology: admissions, enrollment verification and general enquiries.',
+    'Get in touch with Swami Vivekananda National Institute: admissions, enrollment verification and general enquiries.',
 };
 
 const CONTACTS = [
@@ -33,7 +33,7 @@ const CONTACTS = [
     label: 'Location',
     value: 'Andhra Pradesh, India',
     href: null,
-    note: 'Vivekananda Institute of Management Science and Technology.',
+    note: 'Swami Vivekananda National Institute.',
   },
 ];
 

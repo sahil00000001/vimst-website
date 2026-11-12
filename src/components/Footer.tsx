@@ -43,17 +43,16 @@ export function Footer() {
           <Reveal className="col-span-2 lg:col-span-4" from="up">
             <Media
               src="/media/logo-wordmark.png"
-              alt="Vivekananda Institute of Management Science and Technology"
+              alt="Swami Vivekananda National Institute"
               width={1200}
-              height={416}
+              height={372}
               className="h-16 w-auto sm:h-20"
             />
             <p className="mt-4 max-w-sm text-[length:var(--text-sm)] leading-relaxed text-slate">
-              Established in 1997, Vivekananda Institute of Management Science and
-              Technology is committed to accessible, structured and career-oriented
-              education. Programmes are offered in Regular and Part-Time modes, so you
-              can study for a recognised qualification alongside your other
-              commitments.
+              Established in 1997, Swami Vivekananda National Institute is committed
+              to accessible, structured and career-oriented education. Programmes are
+              offered in Regular and Part-Time modes, so you can study for a
+              recognised qualification alongside your other commitments.
             </p>
             {socials.length > 0 && (
               <div className="mt-6 flex items-center gap-2">
@@ -63,7 +62,7 @@ export function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`VIMST on ${s.label}`}
+                    aria-label={`SVNI on ${s.label}`}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-rule text-slate transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-paper"
                   >
                     <svg width="17" height="17" viewBox="0 0 18 18" fill="currentColor" aria-hidden>
@@ -170,8 +169,8 @@ export function Footer() {
       <div className="border-t border-brand bg-brand text-paper">
         <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-1.5 px-5 py-5 pr-20 text-[length:var(--text-xs)] text-paper/75 sm:flex-row sm:items-center sm:px-8 sm:pr-8 sm:text-[length:var(--text-sm)]">
           <p>
-            © {new Date().getFullYear()} Vivekananda Institute of Management Science and
-            Technology. All rights reserved.
+            © {new Date().getFullYear()} Swami Vivekananda National Institute. All rights
+            reserved.
           </p>
         </div>
       </div>

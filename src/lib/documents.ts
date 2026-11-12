@@ -38,14 +38,14 @@ export const APPLICATION_FORM = defineDocument('application-form', {
   title: 'Application Form',
   description:
     'Personal and academic details, fee payment details, and the declaration to be signed by the applicant.',
-  downloadAs: 'VIMST-Application-Form.pdf',
+  downloadAs: 'SVNI-Application-Form.pdf',
 });
 
 export const AICTE_NOTICE = defineDocument('aicte-public-notice', {
   id: 'aicte-public-notice',
   title: 'AICTE Public Notice',
   description:
-    'All India Council for Technical Education, Advt. No. UB/04(03)/2011, on technical education programmes offered in franchise mode or in collaboration with universities.',
+    'All India Council for Technical Education, Advt. No. UB/04(03)/2011, on technical education programmes offered in franchise mode or in collaboration with universities, with a note on why Swami Vivekananda National Institute, an autonomous institution, does not require AICTE approval.',
   downloadAs: 'AICTE-Public-Notice.pdf',
 });
 
@@ -53,7 +53,7 @@ export const UGC_NOTICE = defineDocument('ugc-notice', {
   id: 'ugc-notice',
   title: 'UGC Notice on Equivalence of Degrees',
   description:
-    'University Grants Commission, F. No. UGC/VIMST/2013 dated 21.11.2013, on degrees awarded by Open and Distance Learning institutions being at par with those of conventional universities.',
+    'University Grants Commission, F. No. UGC/SVNI/2013 dated 21.11.2013, on degrees awarded by Open and Distance Learning institutions being at par with those of conventional universities.',
   downloadAs: 'UGC-Notice-Equivalence-of-Degrees.pdf',
 });
 

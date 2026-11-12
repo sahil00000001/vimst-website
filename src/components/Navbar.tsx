@@ -105,12 +105,12 @@ export function Navbar({ nav }: { nav: NavItem[] }) {
             scrolled ? 'py-2.5' : 'py-3.5 sm:py-4'
           }`}
         >
-          <Link href="/" className="block shrink-0" aria-label="VIMST home">
+          <Link href="/" className="block shrink-0" aria-label="SVNI home">
             <Media
               src="/media/logo-wordmark.png"
-              alt="Vivekananda Institute of Management Science and Technology"
+              alt="Swami Vivekananda National Institute"
               width={1200}
-              height={416}
+              height={372}
               priority
               /* The mark is the institute's identity and carries the whole
                  header, so it is sized to whatever the row can actually give
@@ -118,18 +118,24 @@ export function Navbar({ nav }: { nav: NavItem[] }) {
 
                  On a phone the ceiling is arithmetic. The row holds the mark,
                  a 44px menu button and the gutters, which on a 320px screen
-                 leaves about 219px of width; the wordmark is 2.88 times wider
-                 than it is tall, so it cannot pass roughly 76px there. The
-                 clamp starts just under that and then grows with the viewport,
-                 so a 390px phone gets 78px and a 430px one 86px rather than
-                 every phone being held down to the narrowest one.
+                 leaves about 219px of width; the box below is 2.88 times
+                 wider than it is tall, so it cannot pass roughly 76px there.
+                 The clamp starts just under that and then grows with the
+                 viewport, so a 390px phone gets 78px and a 430px one 86px
+                 rather than every phone being held down to the narrowest one.
+
+                 The box keeps the 1200:416 shape of the wordmark the header
+                 was laid out around, and the current wordmark (two lines,
+                 3.23 to 1) is fitted inside it. It fills the width and sits
+                 centred in the height, so the header and everything under it
+                 keep their measurements to the pixel.
 
                  The dip at `xl` is deliberate: that is where the seven nav
                  items and the button appear and start competing for the same
                  row. It grows again at `2xl`, but only as far as the row
                  still holds everything: at the old 112px the mark alone took
                  a quarter of it and pushed Apply Now off the screen. */
-              className={`w-auto transition-all duration-500 ${
+              className={`aspect-[1200/416] w-auto object-contain transition-all duration-500 ${
                 scrolled
                   ? 'h-14 sm:h-16 lg:h-20 xl:h-16 2xl:h-20'
                   : 'h-[clamp(4.5rem,21vw,6.5rem)] sm:h-[6.5rem] lg:h-28 xl:h-[4.5rem] 2xl:h-[5.25rem]'

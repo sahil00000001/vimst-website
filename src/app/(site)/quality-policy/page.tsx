@@ -3,7 +3,7 @@ import { EditorialPage } from '@/components/EditorialPage';
 
 export const metadata: Metadata = {
   title: "Quality Policy",
-  description: "The quality policy of Vivekananda Institute of Management Science and Technology.",
+  description: "The quality policy of Swami Vivekananda National Institute.",
 };
 
 export default function Page() {

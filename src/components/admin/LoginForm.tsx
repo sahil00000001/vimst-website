@@ -58,9 +58,9 @@ export function LoginForm() {
         <Link href="/" className="inline-block" aria-label="Back to the public site">
           <Media
             src="/media/logo-wordmark.png"
-            alt="VIMST"
+            alt="SVNI"
             width={1200}
-            height={416}
+            height={372}
             priority
             className="mx-auto h-16 w-auto"
           />

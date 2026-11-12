@@ -123,23 +123,16 @@ console.log(`  logo-crest.png     640x640  ${Math.round(crest.length / 1024)} KB
 
 /* ---------------- favicon ---------------- */
 
-// A browser tab is 16-32px across. The full roundel, with its ring of text,
-// turns to mush at that size, so the favicon uses the portrait alone on the
-// brand navy — recognisable as a shape rather than as lettering.
-const inner = await sharp(crestTrimmed)
-  .extract({
-    left: Math.round(ct.width * 0.24),
-    top: Math.round(ct.height * 0.06),
-    width: Math.round(ct.width * 0.52),
-    height: Math.round(ct.height * 0.74),
-  })
-  .resize(400, 400, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-  .toBuffer();
+// The whole roundel, as the institute supplied it for the favicon. Its ring
+// of lettering cannot be read at 16-32px, but the circle, the portrait and
+// the open book still read as the emblem. It sits on white, filling the
+// square bar a narrow margin, so a dark browser tab cannot swallow the navy.
+const inner = await sharp(crest).resize(472, 472).toBuffer();
 
 const icon = await sharp({
   create: { width: 512, height: 512, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } },
 })
-  .composite([{ input: inner, left: 56, top: 56 }])
+  .composite([{ input: inner, left: 20, top: 20 }])
   .png()
   .toBuffer()
   .then((buf) => sharp(buf).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer());

@@ -107,7 +107,7 @@ export default function HomePage() {
             <span className="h-px w-5 bg-gold" />
           </p>
           <p className="mt-1 font-display text-[length:var(--text-2xl)] leading-none tracking-[0.06em] text-brand">
-            VIMST
+            SVNI
           </p>
         </div>
       </div>

@@ -8,7 +8,7 @@ import { APPLICATION_FORM } from '@/lib/documents';
 export const metadata: Metadata = {
   title: 'Download Your Form',
   description:
-    'View the VIMST application form page by page, and download it as a PDF to print and fill in.',
+    'View the SVNI application form page by page, and download it as a PDF to print and fill in.',
 };
 
 /**
@@ -20,7 +20,7 @@ const CHECKLIST = [
   'Two recent passport-size photographs',
   'Your eligibility certificate',
   'An experience certificate, if you have work experience',
-  'The fee, by DD or cheque in favour of “Vivekananda Institute of Management Science and Technology”',
+  'The fee, by DD or cheque in favour of “Swami Vivekananda National Institute”',
   'The declaration on the second page, signed and dated',
 ];
 
@@ -30,7 +30,7 @@ export default function DownloadFormPage() {
       <PageBanner
         eyebrow="Admissions"
         title="Download Your Form"
-        intro="The VIMST application form, shown below page by page. Download the PDF to print it and fill it in."
+        intro="The SVNI application form, shown below page by page. Download the PDF to print it and fill it in."
         image="/media/art/admission.jpg"
         crumbs={[{ label: 'Download Your Form' }]}
         wide

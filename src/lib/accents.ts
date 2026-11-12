@@ -10,7 +10,7 @@
  *
  * The institute navy, taken from the logo, stays reserved for the institute
  * itself: brand marks, the About and Admission menus, primary actions. It is
- * never used for a subject family, so "this is VIMST" and "this is Mechanical
+ * never used for a subject family, so "this is SVNI" and "this is Mechanical
  * Engineering" never look alike. Engineering's indigo is pulled towards violet
  * for the same reason, to keep it clear of the navy sitting beside it.
  */

@@ -59,12 +59,12 @@ export function MobileNav({
             aria-label="Mobile navigation"
           >
             <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-rule bg-paper/95 px-5 py-4 backdrop-blur">
-              <Link href="/" onClick={onClose} aria-label="VIMST home">
+              <Link href="/" onClick={onClose} aria-label="SVNI home">
                 <Media
                   src="/media/logo-wordmark.png"
-                  alt="VIMST"
+                  alt="SVNI"
                   width={1200}
-                  height={416}
+                  height={372}
                   className="h-12 w-auto"
                 />
               </Link>

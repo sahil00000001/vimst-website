@@ -24,19 +24,19 @@ const body = Inter({
   display: 'swap',
 });
 
-const NAME = 'Vivekananda Institute of Management Science and Technology';
+const NAME = 'Swami Vivekananda National Institute';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.vimst.org'),
   title: {
-    default: `VIMST · ${NAME}`,
-    template: `%s · VIMST`,
+    default: `SVNI · ${NAME}`,
+    template: `%s · SVNI`,
   },
   description:
-    'Established in 1997, VIMST offers engineering, management, computer application, science, commerce and arts programmes in Regular and Part-Time modes, at diploma, bachelor, PG diploma and masters level.',
+    'Established in 1997, SVNI offers engineering, management, computer application, science, commerce and arts programmes in Regular and Part-Time modes, at diploma, bachelor, PG diploma and masters level.',
   keywords: [
-    'VIMST',
-    'Vivekananda Institute',
+    'SVNI',
+    'Swami Vivekananda National Institute',
     'part time degree India',
     'regular and part time education',
     'engineering diploma',
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: 'website',
-    siteName: 'VIMST',
-    title: `VIMST · ${NAME}`,
+    siteName: 'SVNI',
+    title: `SVNI · ${NAME}`,
     description:
       'Engineering, management, science and commerce programmes offered in Regular and Part-Time modes. Established in 1997, ISO 9001:2015 certified.',
   },

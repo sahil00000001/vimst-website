@@ -16,24 +16,28 @@ const assets = JSON.parse(fs.readFileSync('content/asset-map.json', 'utf8'));
 
 /**
  * The institute was renamed from Mahatma Gandhi Institute of Management
- * Science & Technology to Vivekananda Institute of Management Science and
- * Technology. The source HTML still carries the old name throughout, so the
+ * Science & Technology, first to Vivekananda Institute of Management Science
+ * and Technology (VIMST) and then to Swami Vivekananda National Institute
+ * (SVNI). The source HTML still carries the original name throughout, so the
  * rename is applied here — at the point where source becomes site content —
  * rather than by editing the generated JSON. Otherwise re-running
  * `npm run content` would quietly reinstate the old name.
+ *
+ * The lowercase rule is for addresses: the institute's mail is still at
+ * vimst.org, so that domain stays.
  *
  * Longest first, so a general rule never eats a specific one.
  */
 const RENAMES = [
   [/MAHATMA GANDHI INSTITUTE OF MANAGEMENT SCIENCE (?:&|AND) TECHNOLOGY/g,
-   'VIVEKANANDA INSTITUTE OF MANAGEMENT SCIENCE AND TECHNOLOGY'],
+   'SWAMI VIVEKANANDA NATIONAL INSTITUTE'],
   [/Mahatma Gandhi Institute of Management Science (?:&|and) Technology/g,
-   'Vivekananda Institute of Management Science and Technology'],
-  [/Mahatma Gandhi Institute of Technology/g, 'Vivekananda Institute of Technology'],
-  [/Mahatma Gandhi Institute/g, 'Vivekananda Institute'],
+   'Swami Vivekananda National Institute'],
+  [/Mahatma Gandhi Institute of Technology/g, 'Swami Vivekananda National Institute'],
+  [/Mahatma Gandhi Institute/g, 'Swami Vivekananda National Institute'],
   [/MAHATMA GANDHI/g, 'VIVEKANANDA'],
   [/Mahatma Gandhi/g, 'Vivekananda'],
-  [/MGIMST/g, 'VIMST'],
+  [/MGIMST/g, 'SVNI'],
   [/mgimst/g, 'vimst'],
 ];
 
@@ -233,7 +237,7 @@ const courses = COURSES.map((c) => {
   const firstProse = blocks.find(
     (b) => b.type === 'section' && b.lines.length && b.lines[0].length > 60
   );
-  const summary = firstProse ? firstProse.lines[0] : `${c.title} at VIMST.`;
+  const summary = firstProse ? firstProse.lines[0] : `${c.title} at SVNI.`;
 
   const findSection = (re) =>
     blocks.find((b) => b.type === 'section' && b.heading && re.test(b.heading));
@@ -383,7 +387,7 @@ const siteHome = {
   },
   discover,
   campusLife: [
-    { title: 'Placement at VIMST', image: '/media/home/placement.jpg', href: '/placement' },
+    { title: 'Placement at SVNI', image: '/media/home/placement.jpg', href: '/placement' },
     { title: 'Photo Gallery', image: '/media/home/gallery.jpg', href: '/photo-gallery' },
   ].filter((c) => c.image),
 };

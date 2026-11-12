@@ -431,7 +431,7 @@ function Marksheet({
         <div className="border-b border-rule px-4 pb-4 pt-5 text-center sm:px-10 sm:pb-6 sm:pt-8">
           <Media
             src="/media/logo-wordmark.png"
-            alt="Vivekananda Institute of Management Science and Technology"
+            alt="Swami Vivekananda National Institute"
             sizes="(max-width: 640px) 200px, 260px"
             className="mx-auto h-auto w-[200px] sm:w-[260px]"
           />

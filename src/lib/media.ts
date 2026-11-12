@@ -66,7 +66,7 @@ export const PAGE_LEAD_IMAGE: Record<string, Figure | null> = {
   career: null,
   directorMessage: {
     src: '/media/director.jpg',
-    alt: 'The Director of VIMST at his desk',
+    alt: 'The Director of SVNI at his desk',
   },
   qualityPolicy: null,
 };

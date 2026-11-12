@@ -8,7 +8,7 @@ import { accreditations, courses, page as getPage } from '@/lib/content';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Established in 1997, Vivekananda Institute of Management Science and Technology offers accessible, structured and career-oriented education through Regular and Part-Time programmes, with an emphasis on quality, professional development and continuous improvement.',
+    'Established in 1997, Swami Vivekananda National Institute offers accessible, structured and career-oriented education through Regular and Part-Time programmes, with an emphasis on quality, professional development and continuous improvement.',
 };
 
 /**
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
  */
 
 const ABOUT = [
-  'Established in 1997, Vivekananda Institute of Management Science and Technology is an educational institution committed to promoting accessible, structured, and career-oriented education. The Institute aims to provide learners with opportunities to develop academic knowledge, professional competencies, practical understanding, and skills relevant to the evolving requirements of higher education and the professional world.',
+  'Established in 1997, Swami Vivekananda National Institute is an educational institution committed to promoting accessible, structured, and career-oriented education. The Institute aims to provide learners with opportunities to develop academic knowledge, professional competencies, practical understanding, and skills relevant to the evolving requirements of higher education and the professional world.',
   'The Institute offers a range of educational programmes through Regular and Part-Time modes, providing flexibility to students and working professionals who wish to pursue their academic and professional development alongside their other commitments.',
   'With an emphasis on quality-oriented education, continuous learning, professional development, and practical exposure, the Institute strives to create a learning environment that encourages academic growth, discipline, confidence, and responsible professional conduct.',
   "The Institute's profile includes associations, certifications, quality frameworks, and references to various educational, management, quality-assurance, and accreditation organisations, as applicable to the respective programmes and certifications.",
@@ -133,7 +133,7 @@ const WHY = [
 ];
 
 const COMMITMENT = [
-  'At Vivekananda Institute of Management Science and Technology, we believe that education plays a vital role in shaping individuals and contributing to the development of society.',
+  'At Swami Vivekananda National Institute, we believe that education plays a vital role in shaping individuals and contributing to the development of society.',
   'Our commitment is to provide an environment that encourages learning, professional development, discipline, innovation, integrity, and continuous improvement.',
   'We aspire to empower learners with the knowledge, skills, confidence, and values required to pursue their academic and professional aspirations and become responsible contributors to society.',
 ];
@@ -289,7 +289,7 @@ export default function AboutPage() {
             <h2 className="mb-5 text-[length:var(--text-3xl)]">Quality policy</h2>
             <div className="prose-mg">
               <p>
-                Vivekananda Institute of Management Science and Technology is committed
+                Swami Vivekananda National Institute is committed
                 to maintaining a systematic and quality-oriented approach towards
                 education and institutional practices.
               </p>
@@ -337,7 +337,7 @@ export default function AboutPage() {
           <Reveal from="up" className="mb-6 sm:mb-9 lg:mb-6">
             <p className="eyebrow mb-4">Why here</p>
             <h2 className="max-w-[24ch] text-[length:var(--text-3xl)]">
-              Why choose Vivekananda Institute of Management Science and Technology?
+              Why choose Swami Vivekananda National Institute?
             </h2>
           </Reveal>
 

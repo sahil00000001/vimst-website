@@ -169,4 +169,4 @@ export async function lookupMarksheet(
 
 /** Filename for a downloaded marksheet. */
 export const marksheetFilename = (rollNo: string, semester: string) =>
-  `VIMST-marksheet-${rollNo}-semester-${semester}.pdf`;
+  `SVNI-marksheet-${rollNo}-semester-${semester}.pdf`;

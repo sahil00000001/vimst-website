@@ -1,4 +1,4 @@
-# VIMST
+# SVNI — Swami Vivekananda National Institute
 
 A rebuild of [sahil00000001/MGIMST](https://github.com/sahil00000001/MGIMST) — 70 hand-written
 static HTML pages — as a Next.js App Router site, plus an admin portal that publishes semester
@@ -205,18 +205,20 @@ Nothing was copy-pasted. `npm run content` runs four scripts, each writing into 
 
 ### The rename
 
-The institute was renamed from Mahatma Gandhi Institute of Management Science & Technology to
-**Vivekananda Institute of Management Science and Technology**. Two things about how that was done:
+The institute was renamed from Mahatma Gandhi Institute of Management Science & Technology, first
+to Vivekananda Institute of Management Science and Technology (VIMST) and then to **Swami
+Vivekananda National Institute (SVNI)**. Two things about how that was done:
 
 - **The rename lives in `build-content.mjs`, not in the generated JSON.** The source HTML still
   carries the old name throughout, so editing `site.json` by hand would be undone the next time
   anyone ran `npm run content`. `content/raw-pages.json` keeps the old name on purpose — it is the
   faithful extraction of the original site, and the rename is applied where source becomes content.
-- **The logo is generated, not edited.** `npm run logo` renders the wordmark, crest and favicon
-  through headless Chrome (`scripts/logo.mjs`). The old assets were images that read "MAHATMA
-  GANDHI" and carried a portrait, so no text substitution could reach them. The replacement is
-  lettering only — a crest with a portrait is something an institute commissions, and inventing one
-  would be worse than type set carefully. **Replace it when the real artwork exists.**
+  Mail is still at `vimst.org`, so that domain is left alone.
+- **The logo comes from the institute's artwork.** The supplied files live in `brand/`
+  (`logo-wide.jpeg`, `logo-crest.jpeg`, and `campus.jpeg` for the hero's Campus entrance slide), and
+  `npm run brand` turns them into the wordmark, the marksheet's print logo, the crest and the
+  favicon, with the white background keyed out. To change any of them, replace the file in
+  `brand/` and run it again.
 
 `scripts/catalog.mjs` is the single source of truth for which source file backs which route. It
 exists because the original repo ships duplicate and mislabelled files — both
@@ -251,7 +253,7 @@ A white / off-white field: pages sit on paper white, sections step through warme
 Colour has to earn its place, so it appears only at small scale.
 
 **Crimson is reserved for the institute** — brand marks, primary actions, the About and Admission
-menus. It is never used for a subject family, so "this is VIMST" and "this is Mechanical
+menus. It is never used for a subject family, so "this is SVNI" and "this is Mechanical
 Engineering" never look alike.
 
 Each academic family then gets one muted accent (`src/lib/accents.ts`), used for a mega-menu column
