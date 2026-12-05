@@ -168,9 +168,12 @@ export function Footer() {
           so the brand closes the page as well as opening it. */}
       <div className="border-t border-brand bg-brand text-paper">
         <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-1.5 px-5 py-5 pr-20 text-[length:var(--text-xs)] text-paper/75 sm:flex-row sm:items-center sm:px-8 sm:pr-8 sm:text-[length:var(--text-sm)]">
+          {/* From 2010, at the institute's request. The second year is the
+              year the site was last published, since the page is built
+              ahead of time. */}
           <p>
-            © {new Date().getFullYear()} Swami Vivekananda National Institute. All rights
-            reserved.
+            © 2010–{new Date().getFullYear()} Swami Vivekananda National Institute. All
+            rights reserved.
           </p>
         </div>
       </div>
