@@ -1,5 +1,5 @@
+import type { CSSProperties } from 'react';
 import { imageMeta } from './Media';
-import { Reveal } from './Motion';
 import { fileSize, pageVariant, type SiteDocument } from '@/lib/documents';
 
 const PAGE_SIZES = '(max-width: 640px) 100vw, 860px';
@@ -57,15 +57,32 @@ export function DocumentActions({ doc, className = '' }: { doc: SiteDocument; cl
  *
  * `download={false}` leaves out the Download PDF buttons, so the document
  * can only be read on the page.
+ *
+ * `priority` marks the document at the top of the page: its first page is
+ * on the first screen, so it is fetched straight away and ahead of other
+ * images instead of lazily. On an emulated 4G phone that brought it on
+ * screen about half a second sooner. Every other page stays lazy.
  */
-export function DocumentViewer({ doc, download = true }: { doc: SiteDocument; download?: boolean }) {
+export function DocumentViewer({
+  doc,
+  download = true,
+  priority = false,
+}: {
+  doc: SiteDocument;
+  download?: boolean;
+  priority?: boolean;
+}) {
   const total = doc.pages.length;
 
   return (
     <article id={doc.id} className="scroll-mt-28">
-      <Reveal
-        from="up"
-        className="flex flex-col gap-5 border-b border-rule-soft pb-6 sm:pb-7 lg:flex-row lg:items-end lg:justify-between lg:gap-8"
+      {/* Its entrance is CSS (`mg-enter`) and plays with the first paint. As
+          a scroll-triggered Reveal it stayed invisible until the scripts had
+          run, and the first document's title is the first thing on screen.
+          A document further down plays it unseen as the page opens. */}
+      <div
+        className="mg-enter flex flex-col gap-5 border-b border-rule-soft pb-6 sm:pb-7 lg:flex-row lg:items-end lg:justify-between lg:gap-8"
+        style={{ '--enter-y': '30px', '--enter-duration': '0.8s' } as CSSProperties}
       >
         <div className="max-w-[62ch]">
           <p className="eyebrow mb-3">
@@ -77,7 +94,7 @@ export function DocumentViewer({ doc, download = true }: { doc: SiteDocument; do
           </p>
         </div>
         {download && <DocumentActions doc={doc} className="shrink-0" />}
-      </Reveal>
+      </div>
 
       {/* Held to the width at which a scanned A4 page reads at about the
           size it was printed; any wider and the page alone is taller than
@@ -86,6 +103,7 @@ export function DocumentViewer({ doc, download = true }: { doc: SiteDocument; do
       <ol className="-mx-2 mt-7 space-y-6 sm:mx-auto sm:mt-9 sm:max-w-[860px] sm:space-y-8">
         {doc.pages.map((src, i) => {
           const meta = imageMeta(src);
+          const first = priority && i === 0;
           const srcSet = (ext: 'avif' | 'webp') =>
             doc.widths.map((w) => `${pageVariant(src, w, ext)} ${w}w`).join(', ');
           return (
@@ -108,7 +126,8 @@ export function DocumentViewer({ doc, download = true }: { doc: SiteDocument; do
                       alt={`${doc.title}, page ${i + 1} of ${total}`}
                       width={meta?.width}
                       height={meta?.height}
-                      loading="lazy"
+                      loading={first ? 'eager' : 'lazy'}
+                      fetchPriority={first ? 'high' : undefined}
                       decoding="async"
                       className="h-auto w-full bg-cover"
                       style={meta?.blurDataURL ? { backgroundImage: `url("${meta.blurDataURL}")` } : undefined}

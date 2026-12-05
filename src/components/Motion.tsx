@@ -10,7 +10,7 @@ import {
   type MotionValue,
   type Variants,
 } from 'framer-motion';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 /* One easing curve for the whole site, so every entrance shares a gesture. */
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -125,60 +125,48 @@ export function StaggerItem({
    ------------------------------------------------------------------ */
 
 /**
- * Headline whose words rise from behind a mask. The markup is identical on the
- * server and the client -- `MotionConfig reducedMotion="user"` neutralises the
- * movement rather than swapping the tree, which would break hydration.
+ * Headline whose words rise from behind a mask, one after another, as the page
+ * opens.
+ *
+ * A CSS animation (`mg-enter`, globals.css), so a page's title rises with the
+ * first paint instead of waiting, invisible, for the scripts to load. It was
+ * framer-motion, which could not start until they had.
  */
 export function WordReveal({
   text,
   className,
   delay = 0,
   stagger = 0.05,
-  /** Animate on scroll-into-view rather than on mount. */
-  onView = false,
 }: {
   text: string;
   className?: string;
   delay?: number;
   stagger?: number;
-  onView?: boolean;
 }) {
   const words = text.split(' ');
-  const trigger = onView
-    ? { whileInView: 'visible', viewport: { once: true, amount: 0.5 } }
-    : { animate: 'visible' };
 
   return (
-    <motion.span
-      className={className}
-      initial="hidden"
-      {...trigger}
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: stagger, delayChildren: delay } },
-      }}
-      aria-label={text}
-    >
+    <span className={className} aria-label={text}>
       {words.map((word, i) => (
         <span key={i} className="inline-block overflow-hidden align-bottom">
-          <motion.span
-            className="inline-block"
+          <span
+            className="mg-enter inline-block"
             aria-hidden
-            variants={{
-              hidden: { y: '108%', opacity: 0 },
-              visible: {
-                y: '0%',
-                opacity: 1,
-                transition: { duration: 0.85, ease: EASE },
-              },
-            }}
+            style={
+              {
+                '--enter-y': '108%',
+                '--enter-delay': `${(delay + i * stagger).toFixed(3)}s`,
+              } as CSSProperties
+            }
           >
             {word}
-            {i < words.length - 1 ? ' ' : ''}
-          </motion.span>
+            {/* A non-breaking space: an ordinary one at the end of an
+                inline-block is dropped, and the words run together. */}
+            {i < words.length - 1 ? '\u00a0' : ''}
+          </span>
         </span>
       ))}
-    </motion.span>
+    </span>
   );
 }
 

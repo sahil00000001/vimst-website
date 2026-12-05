@@ -41,7 +41,7 @@ export default function DownloadFormPage() {
           <div className="rounded-b-2xl border border-t-0 border-rule bg-paper px-5 py-10 sm:px-10 sm:py-12 lg:px-10 lg:py-8">
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="min-w-0 lg:col-span-8">
-                <DocumentViewer doc={APPLICATION_FORM} />
+                <DocumentViewer doc={APPLICATION_FORM} priority />
               </div>
 
               <aside className="lg:col-span-4">

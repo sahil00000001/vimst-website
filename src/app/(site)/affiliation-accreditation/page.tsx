@@ -30,8 +30,8 @@ export default function AffiliationPage() {
                 the institute's request. Held to the width of the page scans
                 so each heading lines up with the pages under it. */}
             <div className="mx-auto min-w-0 max-w-[860px] space-y-14 sm:space-y-20">
-              {DOCUMENTS.map((doc) => (
-                <DocumentViewer key={doc.id} doc={doc} download={false} />
+              {DOCUMENTS.map((doc, i) => (
+                <DocumentViewer key={doc.id} doc={doc} download={false} priority={i === 0} />
               ))}
             </div>
           </div>

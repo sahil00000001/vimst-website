@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { Media } from './Media';
-import { EASE, WordReveal } from './Motion';
+import { WordReveal } from './Motion';
 
 export type Crumb = { label: string; href?: string };
 
@@ -69,11 +69,12 @@ export function PageBanner({
 
       <div className="shell relative -mt-24 pb-2 sm:-mt-32 lg:-mt-24">
         <div className={wide ? '' : 'grid lg:grid-cols-12 lg:gap-14'}>
-          <motion.div
-            className={wide ? '' : 'lg:col-span-8'}
-            initial={{ opacity: 0, y: 34 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: EASE }}
+          {/* The card's entrance, the intro's and the title's are CSS
+              (`mg-enter`), so they play with the first paint rather than
+              once the scripts have run (see globals.css). */}
+          <div
+            className={`mg-enter ${wide ? '' : 'lg:col-span-8'}`}
+            style={{ '--enter-y': '34px' } as CSSProperties}
           >
             <div
               className={`border border-rule bg-paper px-5 pb-7 pt-7 shadow-[0_-24px_56px_-44px_rgba(22,21,26,0.45)] sm:px-10 sm:pb-8 sm:pt-10 lg:pb-6 lg:pt-7 ${
@@ -113,22 +114,30 @@ export function PageBanner({
               </h1>
 
               {intro && (
-                <motion.p
-                  className="mt-5 max-w-[62ch] text-[length:var(--text-lg)] lg:mt-3 leading-relaxed text-slate"
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
+                <p
+                  className="mg-enter mt-5 max-w-[62ch] text-[length:var(--text-lg)] lg:mt-3 leading-relaxed text-slate"
+                  style={
+                    {
+                      '--enter-y': '14px',
+                      '--enter-duration': '0.7s',
+                      '--enter-delay': '0.35s',
+                    } as CSSProperties
+                  }
                 >
                   {intro}
-                </motion.p>
+                </p>
               )}
 
               {meta && meta.length > 0 && (
-                <motion.dl
-                  className="mt-7 grid gap-x-8 gap-y-4 border-t border-rule-soft pt-6 sm:grid-cols-3"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.7, delay: 0.45 }}
+                <dl
+                  className="mg-enter mt-7 grid gap-x-8 gap-y-4 border-t border-rule-soft pt-6 sm:grid-cols-3"
+                  style={
+                    {
+                      '--enter-y': '0px',
+                      '--enter-duration': '0.7s',
+                      '--enter-delay': '0.45s',
+                    } as CSSProperties
+                  }
                 >
                   {meta.map((m) => (
                     <div key={m.label}>
@@ -140,10 +149,10 @@ export function PageBanner({
                       </dd>
                     </div>
                   ))}
-                </motion.dl>
+                </dl>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

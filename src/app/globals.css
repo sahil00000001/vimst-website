@@ -245,6 +245,48 @@
   }
 }
 
+/* The entrance for what is on screen as a page opens: the page itself, its
+   banner and title, the first picture.
+
+   CSS rather than framer-motion, so it starts with the first paint. Driven
+   from JavaScript, nothing could fade in until the site's scripts had loaded
+   and run -- two to three seconds on a mid-range phone -- and the page sat at
+   opacity 0 the whole time, document scans included. The browser plays these
+   on its compositor, so a main thread still busy with those scripts does not
+   hold them up either.
+
+   `backwards`, not `both`: once played, the animation leaves no transform
+   behind on the element, which would otherwise position anything fixed
+   inside it against the element instead of the screen.
+
+   The defaults are set on the class itself, not as `var()` fallbacks:
+   custom properties inherit, so the page wrapper's own short duration
+   would otherwise reach every entrance inside the page. An inline style on
+   the element still overrides them. */
+@keyframes mg-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--enter-y), 0) scale(var(--enter-scale));
+  }
+}
+
+.mg-enter {
+  --enter-y: 24px;
+  --enter-scale: 1;
+  --enter-duration: 0.85s;
+  --enter-delay: 0s;
+  animation: mg-enter var(--enter-duration) var(--ease-out-soft) var(--enter-delay) backwards;
+}
+
+/* Not at all for anyone who has asked for less motion: the rule further
+   down shortens every animation but leaves its delay, and `backwards`
+   would hold the element invisible through it. */
+@media (prefers-reduced-motion: reduce) {
+  .mg-enter {
+    animation: none;
+  }
+}
+
 /* Vertical marquee for the notice board. */
 @keyframes mg-marquee {
   from {
