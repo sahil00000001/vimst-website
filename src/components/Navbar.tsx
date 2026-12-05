@@ -112,6 +112,12 @@ export function Navbar({ nav }: { nav: NavItem[] }) {
               width={1200}
               height={372}
               priority
+              /* How wide the box below is drawn at each breakpoint (its height
+                 times 1200/416, unscrolled). Without it the browser was offered
+                 only 1x and 2x of the 1200px file and a phone took the 3840px
+                 one, 69 KB for a mark 236px across, in the same first second
+                 the page's own pictures were waiting on. */
+              sizes="(min-width: 1536px) 243px, (min-width: 1280px) 208px, (min-width: 1024px) 324px, (min-width: 640px) 300px, 61vw"
               /* The mark is the institute's identity and carries the whole
                  header, so it is sized to whatever the row can actually give
                  it rather than tucked into a corner.
