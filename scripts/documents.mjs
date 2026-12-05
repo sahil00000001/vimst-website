@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import sharp from 'sharp';
+import { PAGE_WIDTHS, writePageVariants } from './page-variants.mjs';
 
 /**
  * Document pass.
@@ -83,6 +84,7 @@ for (const file of pdfs) {
       .jpeg({ quality: QUALITY, mozjpeg: true })
       .toBuffer();
     fs.writeFileSync(path.join(outDir, `page-${n}.jpg`), jpeg);
+    await writePageVariants(path.join(outDir, `page-${n}.jpg`));
     pages.push(`/media/documents/${name}/page-${n}.jpg`);
 
     const blur = await sharp(jpeg).resize(16, null, { fit: 'inside' }).jpeg({ quality: 40 }).toBuffer();
@@ -94,7 +96,7 @@ for (const file of pdfs) {
     page.cleanup();
   }
 
-  documents[name] = { pdf: `/media/documents/${file}`, bytes: source.length, pages };
+  documents[name] = { pdf: `/media/documents/${file}`, bytes: source.length, pages, widths: PAGE_WIDTHS };
   console.log(`${file}: ${doc.numPages} page${doc.numPages === 1 ? '' : 's'}`);
   await doc.destroy();
 }

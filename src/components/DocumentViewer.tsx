@@ -1,6 +1,8 @@
-import { Media } from './Media';
+import { imageMeta } from './Media';
 import { Reveal } from './Motion';
-import { fileSize, type SiteDocument } from '@/lib/documents';
+import { fileSize, pageVariant, type SiteDocument } from '@/lib/documents';
+
+const PAGE_SIZES = '(max-width: 640px) 100vw, 860px';
 
 function DownloadIcon() {
   return (
@@ -48,6 +50,11 @@ export function DocumentActions({ doc, className = '' }: { doc: SiteDocument; cl
  * Each page opens full size on its own when tapped, which on a phone is where
  * pinching to read the small print works best.
  *
+ * The pages are plain files at a few widths, AVIF with WebP and the JPEG
+ * behind it, rather than going through the image optimizer: a scan this size
+ * took it up to a second and a half to resize the first time each width was
+ * asked for, and that was most visits (scripts/page-variants.mjs).
+ *
  * `download={false}` leaves out the Download PDF buttons, so the document
  * can only be read on the page.
  */
@@ -77,41 +84,56 @@ export function DocumentViewer({ doc, download = true }: { doc: SiteDocument; do
           two laptop screens. On a phone it runs a little into the card's
           padding, since every pixel of width is legibility there. */}
       <ol className="-mx-2 mt-7 space-y-6 sm:mx-auto sm:mt-9 sm:max-w-[860px] sm:space-y-8">
-        {doc.pages.map((src, i) => (
-          <li key={src}>
-            <a
-              href={src}
-              target="_blank"
-              rel="noopener"
-              aria-label={`${doc.title}, page ${i + 1} of ${total}. Opens full size.`}
-              className="group block"
-            >
-              <span className="block overflow-hidden rounded-lg border border-rule bg-paper shadow-[0_18px_44px_-28px_rgba(22,21,26,0.4)] transition-shadow duration-500 group-hover:shadow-lift">
-                <Media
-                  src={src}
-                  alt={`${doc.title}, page ${i + 1} of ${total}`}
-                  sizes="(max-width: 640px) 100vw, 860px"
-                  className="h-auto w-full"
-                />
-              </span>
-              {/* Under the page rather than over it: a scan carries print
-                  right to its corners, and a badge anywhere on it covers a
-                  line of somebody's form. */}
-              <span className="mt-2.5 flex items-center justify-between gap-3 px-1 text-[length:var(--text-2xs)] font-medium">
-                <span className="uppercase tracking-[0.14em] text-mist">
-                  Page {i + 1} of {total}
+        {doc.pages.map((src, i) => {
+          const meta = imageMeta(src);
+          const srcSet = (ext: 'avif' | 'webp') =>
+            doc.widths.map((w) => `${pageVariant(src, w, ext)} ${w}w`).join(', ');
+          return (
+            <li key={src}>
+              <a
+                href={src}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${doc.title}, page ${i + 1} of ${total}. Opens full size.`}
+                className="group block"
+              >
+                <span className="block overflow-hidden rounded-lg border border-rule bg-paper shadow-[0_18px_44px_-28px_rgba(22,21,26,0.4)] transition-shadow duration-500 group-hover:shadow-lift">
+                  <picture>
+                    <source type="image/avif" srcSet={srcSet('avif')} sizes={PAGE_SIZES} />
+                    <source type="image/webp" srcSet={srcSet('webp')} sizes={PAGE_SIZES} />
+                    {/* The 16px blur sits behind the page until it arrives; the
+                        scan is opaque, so once drawn it covers it entirely. */}
+                    <img
+                      src={src}
+                      alt={`${doc.title}, page ${i + 1} of ${total}`}
+                      width={meta?.width}
+                      height={meta?.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-auto w-full bg-cover"
+                      style={meta?.blurDataURL ? { backgroundImage: `url("${meta.blurDataURL}")` } : undefined}
+                    />
+                  </picture>
                 </span>
-                <span className="inline-flex min-h-8 items-center gap-1.5 text-brand">
-                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
-                    <circle cx="5" cy="5" r="3.6" stroke="currentColor" strokeWidth="1.4" />
-                    <path d="M7.8 7.8L11 11M5 3.4v3.2M3.4 5h3.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-                  </svg>
-                  <span className="mg-underline">View full size</span>
+                {/* Under the page rather than over it: a scan carries print
+                    right to its corners, and a badge anywhere on it covers a
+                    line of somebody's form. */}
+                <span className="mt-2.5 flex items-center justify-between gap-3 px-1 text-[length:var(--text-2xs)] font-medium">
+                  <span className="uppercase tracking-[0.14em] text-mist">
+                    Page {i + 1} of {total}
+                  </span>
+                  <span className="inline-flex min-h-8 items-center gap-1.5 text-brand">
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
+                      <circle cx="5" cy="5" r="3.6" stroke="currentColor" strokeWidth="1.4" />
+                      <path d="M7.8 7.8L11 11M5 3.4v3.2M3.4 5h3.2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                    </svg>
+                    <span className="mg-underline">View full size</span>
+                  </span>
                 </span>
-              </span>
-            </a>
-          </li>
-        ))}
+              </a>
+            </li>
+          );
+        })}
       </ol>
 
       {/* The same button again at the foot, so whoever has just read to the

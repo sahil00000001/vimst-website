@@ -5,6 +5,11 @@
     "pages": [
       "/media/documents/aicte-public-notice/page-1.jpg",
       "/media/documents/aicte-public-notice/page-2.jpg"
+    ],
+    "widths": [
+      640,
+      828,
+      1190
     ]
   },
   "application-form": {
@@ -13,6 +18,11 @@
     "pages": [
       "/media/documents/application-form/page-1.jpg",
       "/media/documents/application-form/page-2.jpg"
+    ],
+    "widths": [
+      640,
+      828,
+      1190
     ]
   },
   "ugc-notice": {
@@ -24,6 +34,11 @@
       "/media/documents/ugc-notice/page-3.jpg",
       "/media/documents/ugc-notice/page-4.jpg",
       "/media/documents/ugc-notice/page-5.jpg"
+    ],
+    "widths": [
+      640,
+      828,
+      1190
     ]
   }
 }

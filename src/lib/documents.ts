@@ -9,7 +9,7 @@ import generated from '@content/documents.json';
  * is written here, by hand, because a scan carries neither.
  */
 
-type Generated = { pdf: string; bytes: number; pages: string[] };
+type Generated = { pdf: string; bytes: number; pages: string[]; widths: number[] };
 const FILES = generated as Record<string, Generated>;
 
 export type SiteDocument = {
@@ -22,11 +22,17 @@ export type SiteDocument = {
   pdf: string;
   bytes: number;
   pages: string[];
+  /** Widths each page was also saved at, as AVIF and WebP (scripts/page-variants.mjs). */
+  widths: number[];
 };
+
+/** `/media/documents/x/page-1.jpg` and 828 -> `/media/documents/x/page-1-828.avif` */
+export const pageVariant = (page: string, width: number, ext: 'avif' | 'webp') =>
+  page.replace(/\.jpg$/, `-${width}.${ext}`);
 
 function defineDocument(
   name: string,
-  details: Omit<SiteDocument, 'pdf' | 'bytes' | 'pages'>
+  details: Omit<SiteDocument, 'pdf' | 'bytes' | 'pages' | 'widths'>
 ): SiteDocument {
   const file = FILES[name];
   if (!file) throw new Error(`No pages for ${name}.pdf -- run npm run documents`);
