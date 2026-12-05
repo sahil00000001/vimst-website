@@ -38,7 +38,9 @@ function NoticeList({
                 </svg>
               )}
             </span>
-            <span className="block">{item.text}</span>
+            {/* Held to a reading measure on a wide screen, where the board
+                runs the full width of the page. */}
+            <span className="block lg:max-w-[110ch]">{item.text}</span>
           </>
         );
         const box =
@@ -69,7 +71,8 @@ function NoticeList({
 }
 
 /**
- * The notice board, beside the picture at the top of the home page.
+ * The notice board, a band of its own on the home page after the Director's
+ * Message, at every width.
  *
  * Two shapes, because one does not fit both cases. With several notices it is a
  * vertical marquee: the list is duplicated so the CSS animation can translate a
@@ -108,9 +111,8 @@ export function NewsTicker({ items }: { items: NewsItem[] }) {
       </div>
 
       {marquee ? (
-        /* Taller on a phone, where the board has a band of its own rather than
-           the height of the picture beside it, so two or three notices are in
-           view at once. */
+        /* Two or three notices in view at once: taller on a phone, where each
+           notice wraps to more lines. */
         <div className="mg-marquee-frame relative min-h-[340px] flex-1 overflow-hidden sm:min-h-[300px]">
           <div
             className="mg-marquee absolute inset-x-0 top-0"
@@ -124,9 +126,7 @@ export function NewsTicker({ items }: { items: NewsItem[] }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-paper to-transparent" />
         </div>
       ) : (
-        /* Centred, because the panel is stretched to the height of the picture
-           beside it and one notice does not fill that. Pinned to the top it
-           reads as a panel that failed to load the rest. */
+        /* In normal flow, sized to its one notice. */
         <div className="flex flex-1 flex-col justify-center">
           <NoticeList items={items} />
         </div>

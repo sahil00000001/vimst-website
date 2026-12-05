@@ -112,24 +112,20 @@ export default function HomePage() {
         </div>
       </div>
 
-      <Hero slides={home.carousel} video={HERO_VIDEO}>
-        <NewsTicker items={home.news} />
-      </Hero>
+      <Hero slides={home.carousel} video={HERO_VIDEO} />
 
-      {/* The college and its director, in one band and side by side from the
-          large breakpoint up. They used to be two bands, which put a heading,
-          a paragraph and a whole screen of scrolling between a claim about
-          the institute and the face of the person making it.
+      {/* The college and its director, in one band. They used to be two
+          bands, which put a heading, a paragraph and a whole screen of
+          scrolling between a claim about the institute and the face of the
+          person making it.
 
-          The photograph runs at its own 3:2 shape rather than being cropped
-          to a strip, so nothing is cut off it. */}
+          One after the other at every width, at the institute's request, so
+          a laptop reads in the same order as a phone: picture, About the
+          college, Director's Message, News & Events. They used to sit side by
+          side from the large breakpoint up. */}
       <section className="relative border-t border-rule bg-paper">
-        <div className="shell section-y grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
-          {/* Centred against the card rather than pinned to the top of the
-              row: the text column is the shorter of the two, and hung from
-              the top edge it read as having slipped upwards with a block of
-              empty paper under it. */}
-          <Reveal from="up" className="lg:col-span-6">
+        <div className="shell section-y grid gap-8 lg:gap-12">
+          <Reveal from="up">
             <h2 className="text-[length:var(--text-3xl)]">About the college</h2>
             <div className="prose-mg mt-4 sm:mt-5">
               <p>{home.about.body}</p>
@@ -150,35 +146,37 @@ export default function HomePage() {
           {/* Below the large breakpoint the message is set the way the
               summary above it is -- picture, heading, paragraph, link -- as
               part of the page rather than as a boxed card, which on a phone
-              read as a second, lesser block wedged under the first. The card
-              frame only returns beside the summary on a wide screen. */}
-          <Reveal from="up" delay={0.12} className="lg:col-span-6">
-            <div className="group lg:overflow-hidden lg:rounded-xl lg:border lg:border-rule lg:bg-shell lg:transition-all lg:duration-500 lg:hover:border-parchment lg:hover:shadow-lift">
+              read as a second, lesser block wedged under the first.
+
+              On a wide screen the same block is a card with the photograph
+              on the left and the message beside it, in that order: a 3:2
+              picture across the full width would be taller than the screen.
+              The photograph fills the card's height, so the two columns
+              finish on one line. */}
+          <Reveal from="up" delay={0.12}>
+            <div className="group lg:grid lg:grid-cols-12 lg:overflow-hidden lg:rounded-xl lg:border lg:border-rule lg:bg-shell lg:transition-all lg:duration-500 lg:hover:border-parchment lg:hover:shadow-lift">
               <Link
                 href={DIRECTOR.href}
                 aria-label={DIRECTOR.title}
-                className="relative block aspect-[3/2] w-full overflow-hidden rounded-xl lg:rounded-none"
+                className="relative block aspect-[3/2] w-full overflow-hidden rounded-xl lg:col-span-5 lg:aspect-auto lg:min-h-[340px] lg:rounded-none"
               >
                 <CardImage
                   src={DIRECTOR.image}
-                  sizes="(max-width: 1024px) 100vw, 44vw"
+                  sizes="(max-width: 1024px) 100vw, (max-width: 1400px) 40vw, 550px"
                   fit="cover"
                 />
               </Link>
-              <div className="pt-6 sm:pt-7 lg:p-6">
-                <h2 className="text-[length:var(--text-3xl)] lg:text-[length:var(--text-xl)]">
-                  {DIRECTOR.title}
-                </h2>
+              <div className="pt-6 sm:pt-7 lg:col-span-7 lg:self-center lg:p-10">
+                <h2 className="text-[length:var(--text-3xl)]">{DIRECTOR.title}</h2>
                 {/* Ten lines on a phone, where the message has the width of
-                    the screen to itself; fewer beside the summary on a wide
-                    screen, where each line holds twice as much and the card
-                    has to sit level with the column next to it. */}
-                <div className="prose-mg mt-4 sm:mt-5 lg:mt-2.5">
-                  <p className="line-clamp-10 sm:line-clamp-8 lg:line-clamp-6">{DIRECTOR.body}</p>
+                    the screen to itself; fewer on a wider screen, where each
+                    line holds more. */}
+                <div className="prose-mg mt-4 sm:mt-5">
+                  <p className="line-clamp-10 sm:line-clamp-8 lg:line-clamp-7">{DIRECTOR.body}</p>
                 </div>
                 <Link
                   href={DIRECTOR.href}
-                  className="group/link mt-4 inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-brand sm:mt-5 lg:mt-4"
+                  className="group/link mt-4 inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-brand sm:mt-5"
                 >
                   Read more
                   <Arrow className="transition-transform duration-300 group-hover/link:translate-x-1" />
@@ -189,17 +187,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* News & Events, phone only. Beside the picture it needs a column of
-          its own, which a phone does not have; here it follows the
-          Director's Message, and the picture at the top of the page is no
-          longer trailed by a panel of small print before anything has been
-          said. The copy beside the hero is the same board, hidden below this
-          breakpoint. */}
-      <section className="border-t border-rule bg-paper sm:hidden">
-        <div className="shell section-y">
-          <NewsTicker items={home.news} />
-        </div>
-      </section>
+      {/* News & Events follows the Director's Message at every width, so the
+          picture at the top of the page is not trailed by a panel of small
+          print before anything has been said. It used to sit beside the
+          picture from the small breakpoint up; the institute asked for a
+          wide screen to read in the same order as a phone. No band at all
+          when there is nothing to announce. */}
+      {home.news.length > 0 && (
+        <section className="border-t border-rule bg-paper">
+          <div className="shell section-y">
+            <NewsTicker items={home.news} />
+          </div>
+        </section>
+      )}
 
       {/* Programmes */}
       <section className="border-t border-rule bg-paper">

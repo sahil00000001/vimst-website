@@ -1,15 +1,16 @@
 'use client';
 
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { EASE } from './Motion';
 import { Media } from './Media';
 import { VideoFeature } from './VideoFeature';
 import type { HeroSlide } from '@/lib/content';
 import type { VideoSlot } from '@/lib/media';
 
-/** How long each photograph holds before the next one comes in. */
-const INTERVAL = 6000;
+/** How long each photograph holds before the next one comes in. Four
+    seconds, down from six, at the institute's request. */
+const INTERVAL = 4000;
 /** The crossfade between two photographs, in seconds. */
 const FADE = 1.1;
 /** A horizontal drag longer than this, in px, turns the carousel on a phone. */
@@ -31,33 +32,29 @@ export function Arrow({ className = '' }: { className?: string }) {
 }
 
 /**
- * The opening band of the home page: the campus on the left, the notice board
- * on the right.
+ * The opening band of the home page: the campus, the full width of the page.
  *
  * It used to run an eyebrow, a display headline, a paragraph, two buttons and a
  * strip of statistics down the left of a full-height image -- two and a half
  * phone screens before a visitor reached anything about the institute. All of
- * that is gone. What replaces it is the thing people come back to a college
- * site for: what has been announced. The notice board used to sit a screen
- * further down, where a returning applicant had to go looking for it.
+ * that is gone.
+ *
+ * The notice board used to sit beside the picture from the small breakpoint
+ * up. At the institute's request a wide screen now reads in the same order as
+ * a phone, one band after another, so the board follows the Director's Message
+ * at every width (see the home page).
  *
  * No visible heading, so the `h1` is carried by a screen-reader-only element.
  * A page still needs one for search engines and for anyone navigating by
  * headings; it just does not need to be set in type here.
- *
- * `children` is the notice board, passed in rather than imported so it stays a
- * server component and out of this file's client bundle.
  */
 export function Hero({
   slides,
   video = null,
-  children,
 }: {
   slides: HeroSlide[];
   /** When a film exists it replaces the carousel: it says more than six stills. */
   video?: VideoSlot | null;
-  /** Rendered in the right-hand column beside the picture. */
-  children?: ReactNode;
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -127,7 +124,7 @@ export function Hero({
         Swami Vivekananda National Institute
       </h1>
 
-      <div className="shell grid gap-4 pb-7 pt-5 sm:gap-6 sm:pb-10 sm:pt-7 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:pb-8 lg:pt-6">
+      <div className="shell grid gap-4 pb-7 pt-5 sm:gap-6 sm:pb-10 sm:pt-7 lg:pb-8 lg:pt-6">
         {/* Imagery. First on a phone too -- a photograph of the place says where
             you have arrived faster than any line of type does, and it puts
             something recognisable above the fold at any screen height. */}
@@ -136,20 +133,33 @@ export function Hero({
              without this a swipe to the right is also read as the browser's
              own back gesture and leaves the page. Vertical scrolling is
              untouched. */
-          className="touch-pan-y overscroll-x-contain lg:col-span-7"
+          className="touch-pan-y overscroll-x-contain"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          <motion.div
-            /* Wider as the screen gets wider, so the picture and the notice
-               board beside it finish at roughly the same line instead of the
-               board trailing a few hundred pixels of blank paper. */
-            className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-rule bg-linen shadow-lift sm:aspect-[16/9] lg:aspect-[2/1]"
-            initial={{ opacity: 0, y: 24, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.95, delay: 0.1, ease: EASE }}
+          <div
+            /* Wider as the screen gets wider, and two to one from the large
+               breakpoint up, across the full width of the page. Not capped
+               to the height of the screen: on a short laptop screen that
+               would make the frame wider than two to one and crop the top
+               and foot off the statue, which is drawn at exactly two to one
+               so it shows whole. On such a screen the foot of the picture
+               sits below the fold instead.
+
+               The entrance is CSS (`mg-enter`, globals.css), so the picture
+               fades in with the first paint instead of waiting, invisible,
+               for the scripts. */
+            className="mg-enter relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-rule bg-linen shadow-lift sm:aspect-[16/9] lg:aspect-[2/1]"
+            style={
+              {
+                '--enter-y': '24px',
+                '--enter-scale': '0.985',
+                '--enter-duration': '0.95s',
+                '--enter-delay': '0.1s',
+              } as CSSProperties
+            }
           >
             {video ? (
               /* Over-sized so the parallax shift never exposes an edge. */
@@ -206,7 +216,7 @@ export function Hero({
                       fill
                       priority={i === 0}
                       loading={i === 0 ? undefined : 'eager'}
-                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      sizes="(max-width: 1400px) 100vw, 1320px"
                       className="object-cover"
                     />
                   </motion.div>
@@ -313,20 +323,7 @@ export function Hero({
                 </div>
               </div>
             )}
-          </motion.div>
-        </motion.div>
-
-        {/* The notice board, beside the picture from the small breakpoint up.
-            On a phone it is not here at all: the home page renders it after
-            the Director's Message, where it follows something worth reading
-            rather than pushing the whole institute a screen further down. */}
-        <motion.div
-          className="hidden sm:block lg:col-span-5"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.24, ease: EASE }}
-        >
-          {children}
+          </div>
         </motion.div>
       </div>
     </section>
