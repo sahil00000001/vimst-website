@@ -350,14 +350,12 @@ export default function HomePage() {
               options, eligibility and the enrollment process for the new session.
             </p>
 
-            {/* Two columns from the narrowest screen up. Four single-line entries
-                down the left edge of a phone leave the right half of it empty and
-                push the form a long way down. */}
+            {/* Two columns from the narrowest screen up, so the two entries
+                share one row rather than stacking down the left edge of a
+                phone. One address for everything, so it is listed once. */}
             <dl className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-8">
               {[
-                { t: 'General enquiries', v: 'info@vimst.org' },
-                { t: 'Verification', v: 'verification@vimst.org' },
-                { t: 'Administration', v: 'admin@vimst.org' },
+                { t: 'Email', v: 'info@svni.org' },
                 { t: 'Location', v: 'Andhra Pradesh, India' },
               ].map((x) => (
                 <div key={x.t} className="min-w-0 border-t border-rule pt-3">

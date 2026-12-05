@@ -213,7 +213,8 @@ Vivekananda National Institute (SVNI)**. Two things about how that was done:
   carries the old name throughout, so editing `site.json` by hand would be undone the next time
   anyone ran `npm run content`. `content/raw-pages.json` keeps the old name on purpose — it is the
   faithful extraction of the original site, and the rename is applied where source becomes content.
-  Mail is still at `vimst.org`, so that domain is left alone.
+  The institute's one address is `info@svni.org`, for enquiries, verification and administration
+  alike, and the site lists it once wherever it gives an address.
 - **The logo comes from the institute's artwork.** The supplied files live in `brand/`
   (`logo-wide.jpeg`, `logo-crest.jpeg`, and `campus.jpeg` for the hero's Campus entrance slide), and
   `npm run brand` turns them into the wordmark, the marksheet's print logo, the crest and the

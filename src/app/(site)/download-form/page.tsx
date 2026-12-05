@@ -80,10 +80,10 @@ export default function DownloadFormPage() {
                         Contact us
                       </Link>
                       <a
-                        href="mailto:info@vimst.org"
+                        href="mailto:info@svni.org"
                         className="inline-flex min-h-11 items-center rounded-full border border-paper/25 px-5 text-[length:var(--text-sm)] font-medium text-paper transition-colors hover:border-paper"
                       >
-                        info@vimst.org
+                        info@svni.org
                       </a>
                     </div>
                   </Reveal>

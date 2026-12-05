@@ -76,10 +76,10 @@ export function Navbar({ nav }: { nav: NavItem[] }) {
           </p>
           <div className="flex items-center gap-5">
             <a
-              href="mailto:info@vimst.org"
+              href="mailto:info@svni.org"
               className="inline-flex min-h-9 items-center text-paper/80 transition-colors hover:text-gold"
             >
-              info@vimst.org
+              info@svni.org
             </a>
             <span className="h-3 w-px bg-paper/25" />
             <Link

@@ -201,10 +201,10 @@ export function EnrollmentVerification() {
           <p className="mt-4 text-center text-[length:var(--text-xs)] text-mist">
             Problems with your record? Email{' '}
             <a
-              href="mailto:verification@vimst.org"
+              href="mailto:info@svni.org"
               className="-my-3 inline-block py-3 text-slate underline underline-offset-2 hover:text-brand"
             >
-              verification@vimst.org
+              info@svni.org
             </a>
           </p>
         </form>

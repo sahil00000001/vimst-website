@@ -11,16 +11,12 @@ const USEFUL = [
   { label: "Director's Message", href: '/director-message' },
 ];
 
-/** The four ways in, each labelled so the right one is obvious at a glance. */
+/** Where the institute is and how to write to it. One address for
+    everything -- enquiries, verification, administration -- so it is listed
+    once rather than three times under three labels. */
 const CONTACT = [
   { label: 'Location', value: 'Andhra Pradesh, India', href: null },
-  { label: 'Enquiries', value: 'info@vimst.org', href: 'mailto:info@vimst.org' },
-  {
-    label: 'Verification',
-    value: 'verification@vimst.org',
-    href: 'mailto:verification@vimst.org',
-  },
-  { label: 'Administration', value: 'admin@vimst.org', href: 'mailto:admin@vimst.org' },
+  { label: 'Email', value: 'info@svni.org', href: 'mailto:info@svni.org' },
 ];
 
 const ADMISSION = [
@@ -119,12 +115,9 @@ export function Footer() {
             <h3 className="mb-3 text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.13em] text-brand">
               Contact
             </h3>
-            {/* Two columns, not one. Four single-line entries stacked down the
-                left edge of a phone leave the right half of the screen empty
-                and push the copyright line most of a screen further down; side
-                by side they read as one block and cost half the height. Each
-                address is labelled, so what to use each one for is legible
-                without opening the contact page. */}
+            {/* Side by side on a phone, so the two entries take one row
+                rather than stacking down the left edge with the right half
+                of the screen empty. */}
             <address className="grid grid-cols-2 gap-x-5 gap-y-4 not-italic text-[length:var(--text-sm)] text-graphite lg:grid-cols-1 lg:gap-y-1.5">
               {CONTACT.map((c) => (
                 <div key={c.label} className="min-w-0">
