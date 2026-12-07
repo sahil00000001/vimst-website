@@ -27,7 +27,7 @@ const body = Inter({
 const NAME = 'Swami Vivekananda National Institute';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.vimst.org'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.svni.org.in'),
   title: {
     default: `SVNI · ${NAME}`,
     template: `%s · SVNI`,
