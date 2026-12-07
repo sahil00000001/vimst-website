@@ -16,7 +16,7 @@ const USEFUL = [
     once rather than three times under three labels. */
 const CONTACT = [
   { label: 'Location', value: 'Andhra Pradesh, India', href: null },
-  { label: 'Email', value: 'info@svni.org', href: 'mailto:info@svni.org' },
+  { label: 'Email', value: 'info@svni.org.in', href: 'mailto:info@svni.org.in' },
 ];
 
 const ADMISSION = [

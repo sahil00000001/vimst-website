@@ -355,7 +355,7 @@ export default function HomePage() {
                 phone. One address for everything, so it is listed once. */}
             <dl className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-8">
               {[
-                { t: 'Email', v: 'info@svni.org' },
+                { t: 'Email', v: 'info@svni.org.in' },
                 { t: 'Location', v: 'Andhra Pradesh, India' },
               ].map((x) => (
                 <div key={x.t} className="min-w-0 border-t border-rule pt-3">

@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 const CONTACTS = [
   {
     label: 'Email',
-    value: 'info@svni.org',
-    href: 'mailto:info@svni.org',
+    value: 'info@svni.org.in',
+    href: 'mailto:info@svni.org.in',
     note: 'Admissions, programmes, enrollment verification, records, fees and anything else about the institute.',
   },
   {

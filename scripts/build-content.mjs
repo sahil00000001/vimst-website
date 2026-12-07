@@ -23,9 +23,10 @@ const assets = JSON.parse(fs.readFileSync('content/asset-map.json', 'utf8'));
  * rather than by editing the generated JSON. Otherwise re-running
  * `npm run content` would quietly reinstate the old name.
  *
- * The lowercase rule is for addresses and links. The institute's mail is at
- * svni.org (info@svni.org); the source carries no old address today, but
- * one added to it would come out at the new domain rather than a dead one.
+ * The lowercase rules are for addresses and links. The institute is at
+ * svni.org.in (mail: info@svni.org.in); the source carries no old address
+ * today, but one added to it would come out at the new domain rather than a
+ * dead one.
  *
  * Longest first, so a general rule never eats a specific one.
  */
@@ -39,6 +40,7 @@ const RENAMES = [
   [/MAHATMA GANDHI/g, 'VIVEKANANDA'],
   [/Mahatma Gandhi/g, 'Vivekananda'],
   [/MGIMST/g, 'SVNI'],
+  [/mgimst\.org/g, 'svni.org.in'],
   [/mgimst/g, 'svni'],
 ];
 
