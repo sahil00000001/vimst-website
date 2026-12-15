@@ -10,18 +10,28 @@ export const metadata: Metadata = {
     'Get in touch with Swami Vivekananda National Institute: admissions, enrollment verification and general enquiries.',
 };
 
-/* One address for everything, so it is listed once, with what it is for
-   underneath, rather than three times under three labels. */
 const CONTACTS = [
   {
-    label: 'Email',
+    label: 'General enquiries',
     value: 'info@svni.org.in',
     href: 'mailto:info@svni.org.in',
-    note: 'Admissions, programmes, enrollment verification, records, fees and anything else about the institute.',
+    note: 'Admissions, programmes and anything else about the institute.',
+  },
+  {
+    label: 'Enrollment verification',
+    value: 'verification@svni.org.in',
+    href: 'mailto:verification@svni.org.in',
+    note: 'Degree, transcript and enrollment verification requests.',
+  },
+  {
+    label: 'Administration',
+    value: 'admin@svni.org.in',
+    href: 'mailto:admin@svni.org.in',
+    note: 'Records, fees and administrative matters.',
   },
   {
     label: 'Location',
-    value: 'Andhra Pradesh, India',
+    value: 'Ghaziabad, India',
     href: null,
     note: 'Swami Vivekananda National Institute.',
   },
@@ -53,10 +63,8 @@ export default function ContactPage() {
               <div className="lg:col-span-5">
                 <Reveal from="right">
                   <p className="eyebrow mb-5 lg:mb-4">Reach us</p>
-                  {/* It said "Where to send what" over three addresses; with
-                      one, there is no choosing to do. */}
                   <h2 className="text-[length:var(--text-3xl)]">
-                    Write to <em className="not-italic text-brand">us</em>
+                    Where to send <em className="not-italic text-brand">what</em>
                   </h2>
                 </Reveal>
 

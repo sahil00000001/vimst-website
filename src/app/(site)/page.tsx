@@ -266,7 +266,7 @@ export default function HomePage() {
               Quality and professional associations
             </h2>
             <p className="mt-3 max-w-[60ch] text-[length:var(--text-base)] leading-relaxed text-slate">
-              The institute is registered under an act of the Government of Andhra
+              The institute is registered under an act of the Government of Uttar
               Pradesh, India, and is associated with the following quality,
               professional and accreditation frameworks, as applicable to the
               respective programmes and certifications.
@@ -350,13 +350,15 @@ export default function HomePage() {
               options, eligibility and the enrollment process for the new session.
             </p>
 
-            {/* Two columns from the narrowest screen up, so the two entries
-                share one row rather than stacking down the left edge of a
-                phone. One address for everything, so it is listed once. */}
+            {/* Two columns from the narrowest screen up. Four single-line entries
+                down the left edge of a phone leave the right half of it empty and
+                push the form a long way down. */}
             <dl className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-8">
               {[
-                { t: 'Email', v: 'info@svni.org.in' },
-                { t: 'Location', v: 'Andhra Pradesh, India' },
+                { t: 'General enquiries', v: 'info@svni.org.in' },
+                { t: 'Verification', v: 'verification@svni.org.in' },
+                { t: 'Administration', v: 'admin@svni.org.in' },
+                { t: 'Location', v: 'Ghaziabad, India' },
               ].map((x) => (
                 <div key={x.t} className="min-w-0 border-t border-rule pt-3">
                   <dt className="text-[length:var(--text-2xs)] font-semibold uppercase tracking-[0.12em] text-mist">

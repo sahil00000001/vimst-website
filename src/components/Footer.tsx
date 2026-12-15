@@ -11,12 +11,16 @@ const USEFUL = [
   { label: "Director's Message", href: '/director-message' },
 ];
 
-/** Where the institute is and how to write to it. One address for
-    everything -- enquiries, verification, administration -- so it is listed
-    once rather than three times under three labels. */
+/** The four ways in, each labelled so the right one is obvious at a glance. */
 const CONTACT = [
-  { label: 'Location', value: 'Andhra Pradesh, India', href: null },
-  { label: 'Email', value: 'info@svni.org.in', href: 'mailto:info@svni.org.in' },
+  { label: 'Location', value: 'Ghaziabad, India', href: null },
+  { label: 'Enquiries', value: 'info@svni.org.in', href: 'mailto:info@svni.org.in' },
+  {
+    label: 'Verification',
+    value: 'verification@svni.org.in',
+    href: 'mailto:verification@svni.org.in',
+  },
+  { label: 'Administration', value: 'admin@svni.org.in', href: 'mailto:admin@svni.org.in' },
 ];
 
 const ADMISSION = [
@@ -115,9 +119,12 @@ export function Footer() {
             <h3 className="mb-3 text-[length:var(--text-xs)] font-semibold uppercase tracking-[0.13em] text-brand">
               Contact
             </h3>
-            {/* Side by side on a phone, so the two entries take one row
-                rather than stacking down the left edge with the right half
-                of the screen empty. */}
+            {/* Two columns, not one. Four single-line entries stacked down the
+                left edge of a phone leave the right half of the screen empty
+                and push the copyright line most of a screen further down; side
+                by side they read as one block and cost half the height. Each
+                address is labelled, so what to use each one for is legible
+                without opening the contact page. */}
             <address className="grid grid-cols-2 gap-x-5 gap-y-4 not-italic text-[length:var(--text-sm)] text-graphite lg:grid-cols-1 lg:gap-y-1.5">
               {CONTACT.map((c) => (
                 <div key={c.label} className="min-w-0">

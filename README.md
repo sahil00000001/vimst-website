@@ -213,8 +213,8 @@ Vivekananda National Institute (SVNI)**. Two things about how that was done:
   carries the old name throughout, so editing `site.json` by hand would be undone the next time
   anyone ran `npm run content`. `content/raw-pages.json` keeps the old name on purpose — it is the
   faithful extraction of the original site, and the rename is applied where source becomes content.
-  The institute's one address is `info@svni.org.in`, for enquiries, verification and administration
-  alike, and the site lists it once wherever it gives an address.
+  Mail is at `svni.org.in`: `info@` for enquiries, `verification@` for enrollment verification and
+  `admin@` for administration. The institute is in Ghaziabad.
 - **The logo comes from the institute's artwork.** The supplied files live in `brand/`
   (`logo-wide.jpeg`, `logo-crest.jpeg`, and `campus.jpeg` for the hero's Campus entrance slide), and
   `npm run brand` turns them into the wordmark, the marksheet's print logo, the crest and the

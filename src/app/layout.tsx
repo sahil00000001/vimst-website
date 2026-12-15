@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     'engineering diploma',
     'MBA',
     'BCA',
-    'Andhra Pradesh college',
+    'Ghaziabad college',
   ],
   openGraph: {
     type: 'website',

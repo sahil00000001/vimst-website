@@ -51,7 +51,7 @@ export const ACCREDITATIONS = [
 
 /** The same list as prose lines, for the pages built from PAGE_COPY. */
 const accreditationLines = [
-  'The Institute is registered under an act of the Government of Andhra Pradesh, India.',
+  'The Institute is registered under an act of the Government of Uttar Pradesh, India.',
   ...ACCREDITATIONS.map((a) => `${a.abbr}, ${a.name}.`),
   'And other relevant educational, professional, quality, and accreditation frameworks, as applicable to the respective programmes and certifications.',
 ];

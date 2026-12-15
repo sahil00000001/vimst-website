@@ -130,9 +130,12 @@ export function MobileNav({
               </div>
 
               <div className="mt-6 space-y-1 border-t border-rule pt-5 text-[length:var(--text-sm)] text-slate">
-                <p>Andhra Pradesh, India</p>
+                <p>Ghaziabad, India</p>
                 <a href="mailto:info@svni.org.in" className="block hover:text-brand">
                   info@svni.org.in
+                </a>
+                <a href="mailto:admin@svni.org.in" className="block hover:text-brand">
+                  admin@svni.org.in
                 </a>
               </div>
             </nav>
