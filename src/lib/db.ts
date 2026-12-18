@@ -145,6 +145,13 @@ export async function ensureSchema() {
   await sql`create index if not exists students_batch_idx on ${t.students} (batch)`;
   await sql`create index if not exists students_name_idx on ${t.students} (lower(name))`;
   await sql`create index if not exists results_roll_idx on ${t.results} (roll_no)`;
+
+  // Supabase serves the public schema over its Data API. Row level security with
+  // no policies shuts its anon and authenticated roles out entirely; the app
+  // connects as the tables' owner, which bypasses RLS, so it is unaffected.
+  await sql`alter table ${t.students} enable row level security`;
+  await sql`alter table ${t.results} enable row level security`;
+  await sql`alter table ${t.admins} enable row level security`;
 }
 
 /* ------------------------------------------------------------------

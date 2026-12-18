@@ -54,7 +54,9 @@ Sign in at `/admin/login`.
 
 1. Push this `web/` directory to a Git repository.
 2. In Vercel: **New Project → Import**. It detects Next.js on its own; `vercel.json` pins the
-   region to `hnd1` (Tokyo, beside the database) and gives bulk upload a 60-second budget.
+   region to `dub1` (Dublin, beside the database in Supabase's `eu-west-1`) and gives bulk upload
+   a 60-second budget. If the database ever moves region, move this with it: every query pays
+   the round trip between the two.
 3. Add the environment variables under **Settings → Environment Variables**, for Production,
    Preview and Development:
 
@@ -81,6 +83,48 @@ under load or in production:
   relying on it silently breaks. `DATABASE_SCHEMA` feeds that qualification.
 - Queries within a request run **sequentially**, never `Promise.all`. Pipelining independent
   queries down one pooled connection stalls.
+
+### Keeping the free-tier database awake
+
+Supabase pauses a free project after a week without activity. `/api/keepalive` runs one query
+against the `admins` table and answers `{ ok: true }`. Four independent things touch the
+database, so no single failure leaves it idle for a week:
+
+| What | How often | Depends on |
+| --- | --- | --- |
+| `.github/workflows/keepalive.yml` → `/api/keepalive` | every 10 minutes | GitHub + Vercel |
+| the same workflow, querying the database directly when the site does not answer | as needed | GitHub |
+| the cron in `vercel.json` → `/api/keepalive` (Hobby allows one a day) | daily | Vercel |
+| `.github/workflows/backup.yml` | daily | GitHub |
+
+The keep-alive run fails, and GitHub emails you, only when the database itself is unreachable.
+GitHub disables scheduled workflows in a public repository after 60 days without a commit;
+the backup workflow re-enables both every day, and **Actions → (workflow) → Enable workflow**
+does it by hand. Point the ping elsewhere with a repository variable `KEEPALIVE_URL`.
+
+Repository secrets these workflows need: `DATABASE_URL` (the same pooler URL Vercel uses) and
+`BACKUP_PASSPHRASE`.
+
+### Backups
+
+Supabase's free plan keeps no backups you can download, so the project makes its own.
+`.github/workflows/backup.yml` runs at 02:00 IST every day: it reads `students`, `results` and
+`admins` in one consistent snapshot, encrypts the file (AES-256-GCM, key from
+`BACKUP_PASSPHRASE`) and stores it as a workflow artifact for 90 days. It is encrypted because
+anyone signed in to GitHub can download a public repository's artifacts. **Keep a copy of
+`BACKUP_PASSPHRASE` somewhere other than this machine**: GitHub will not show a secret again,
+and without it no backup can be opened.
+
+```bash
+npm run db:backup                                  # take one now -> backups/ (gitignored)
+npm run db:restore -- <file>.json.gz.enc --dry-run # check a backup decrypts; changes nothing
+npm run db:restore -- <file>.json.gz.enc           # add or update every row from it
+npm run db:restore -- <file>.json.gz.enc --replace # make the tables match it exactly
+```
+
+A restore creates any missing tables (with row level security on), so it also rebuilds a
+brand-new Supabase project, and it runs in one transaction: it completes or changes nothing.
+Run it with the target project's `DATABASE_URL` in `.env.local`.
 
 ---
 

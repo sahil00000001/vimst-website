@@ -114,8 +114,13 @@ try {
   await sql`create index if not exists students_batch_idx on students (batch)`;
   await sql`create index if not exists students_name_idx on students (lower(name))`;
   await sql`create index if not exists results_roll_idx on results (roll_no)`;
+  // Supabase serves `public` over its Data API: RLS with no policies shuts its
+  // anon and authenticated roles out. The app owns the tables and bypasses RLS.
+  await sql`alter table students enable row level security`;
+  await sql`alter table results enable row level security`;
+  await sql`alter table admins enable row level security`;
 
-  console.log('Schema ready: students, results, admins.');
+  console.log('Schema ready: students, results, admins (row level security on).');
 
   const existing = await sql`select username from admins where username = ${username}`;
   if (existing.length > 0 && generated) {

@@ -9,6 +9,8 @@
     "content": "node scripts/assets.mjs && node scripts/images.mjs && node scripts/extract.mjs && node scripts/build-content.mjs",
     "audit": "node scripts/audit.mjs",
     "seed:admin": "node scripts/seed-admin.mjs",
+    "db:backup": "node scripts/db-backup.mjs",
+    "db:restore": "node scripts/db-restore.mjs",
     "e2e": "node scripts/e2e.mjs",
     "ui:mobile": "node scripts/uishots.mjs",
     "artwork": "node scripts/artwork.mjs",

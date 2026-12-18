@@ -1,0 +1,69 @@
+# Keeps the Supabase free-tier database from ever being paused for inactivity.
+#
+# Every 10 minutes it calls the site's /api/keepalive, which runs a query. If
+# the site does not answer (a Vercel outage, a broken deploy), it queries the
+# database directly instead, so the database stays active either way. The run
+# fails, and GitHub emails you, only when the database itself cannot be reached.
+#
+# GitHub runs schedules on a best-effort basis: runs can start late. In a public
+# repository it also disables scheduled workflows after 60 days without a
+# commit; backup.yml re-enables this one daily, and the daily cron in
+# vercel.json plus the daily backup keep the database active regardless.
+#
+# Needs the repository secret DATABASE_URL (the same pooler URL Vercel uses).
+# Override the site address with a repository variable named KEEPALIVE_URL.
+
+name: Keep database awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keepalive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the site
+        id: site
+        continue-on-error: true
+        env:
+          URL: ${{ vars.KEEPALIVE_URL || 'https://www.svni.org.in/api/keepalive' }}
+        run: |
+          curl --fail-with-body --silent --show-error --location \
+            --retry 3 --retry-delay 15 --retry-all-errors --max-time 30 \
+            "$URL"
+          echo
+
+      - name: Query the database directly
+        if: steps.site.outcome == 'failure'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PGSSLMODE: require
+          PGCONNECT_TIMEOUT: '20'
+        run: |
+          echo "::warning::The site did not answer /api/keepalive; querying the database directly."
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::The DATABASE_URL repository secret is not set."
+            exit 1
+          fi
+          command -v psql >/dev/null || {
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client >/dev/null
+          }
+          for attempt in 1 2 3; do
+            if psql "$DATABASE_URL" -X -q -t -v ON_ERROR_STOP=1 \
+                 -c 'select 1 from public.admins limit 1' >/dev/null; then
+              echo "Database answered (attempt $attempt)."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The database did not answer after 3 attempts."
+          exit 1

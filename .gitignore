@@ -32,3 +32,6 @@ Thumbs.db
 
 .vercel
 .env*
+
+# database backups (encrypted, but still never committed)
+backups/
